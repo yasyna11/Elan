@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Élan — version B · guide premium</title>
+<meta name="claude:search" content="Un suivi d’habitudes en français. On répond à quelques questions, on reçoit un plan de tâches quotidiennes et chaque tâche validée fait avancer un défi de 30 qui débloque une récompense.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+<style>
+:root{--bg:#f3f1fb;--card:#fff;--ink:#211a45;--soft:#69628a;--line:#ddd8f0;--go:#5b43d6;--sun:#ffb238;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15102e;--card:#221b45;--ink:#f3f0ff;--soft:#b3abd6;--line:#382f66;--go:#9b87ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#15102e;--card:#221b45;--ink:#f3f0ff;--soft:#b3abd6;--line:#382f66;--go:#9b87ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:34rem;margin:auto;padding:1.5rem 1rem 4rem}
+h1{font-size:2.3rem;line-height:1.05;font-weight:800;margin:.5rem 0 1rem}
+p{color:var(--soft)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:.75rem 1rem;transition:transform .15s,border-color .2s}
+button:active{transform:scale(.96)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+.opt{display:block;width:100%;text-align:left;margin:.6rem 0}
+.opt[aria-pressed=true]{border-color:var(--go);box-shadow:inset 0 0 0 2px var(--go)}
+.main{background:var(--go);border-color:var(--go);color:var(--bg);font-weight:800}
+.sky{height:130px;position:relative;border-bottom:14px solid var(--ink)}
+.sky:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:repeating-linear-gradient(90deg,var(--sun) 0 18px,transparent 18px 36px);animation:road .5s linear infinite}
+@keyframes road{to{background-position:-36px 0}}
+.run{position:absolute;bottom:0;width:90px;height:110px;transition:left .8s ease}
+.run g{animation:.7s linear infinite}
+.run .leg{transform-origin:42px 66px;animation-name:leg}
+.run .knee{transform-origin:42px 83px;animation-name:knee}
+.run .arm{transform-origin:49px 40px;animation-name:arm}
+.run .o,.run .o g{animation-delay:-.35s}
+.run .body{animation:bob .35s ease-in-out infinite alternate}
+@keyframes leg{0%,100%{transform:rotate(-40deg)}50%{transform:rotate(35deg)}}
+@keyframes knee{0%,50%,100%{transform:rotate(15deg)}75%{transform:rotate(100deg)}}
+@keyframes arm{0%,100%{transform:rotate(45deg)}50%{transform:rotate(-40deg)}}
+@keyframes bob{to{transform:translateY(-4px)}}
+#menu{margin:0 0 0 auto;height:100%;max-height:100%;width:min(20rem,85vw);border:0;border-radius:24px 0 0 24px;padding:1.5rem 1rem;text-align:left;box-shadow:-20px 0 50px #0005}
+#menu[open]{animation:slide .4s cubic-bezier(.2,.9,.3,1)}
+#menu::backdrop{backdrop-filter:blur(6px);background:#15102e66}
+@keyframes slide{from{transform:translateX(100%)}}
+#menu .item{display:flex;gap:.8rem;align-items:center;width:100%;margin:0 0 .75rem;padding:.9rem;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--card);cursor:pointer;animation:pop .5s .15s backwards;transition:transform .2s,border-color .2s}
+#menu .item:hover{transform:translateX(-5px);border-color:var(--go)}
+#menu .item b{display:block}
+#menu .item small{color:var(--soft)}
+#menu .ico{font-size:1.5rem}
+#menu details p{padding:0 .5rem}
+#menu h2{margin:0 0 1.5rem}
+.edit{padding:.1rem .5rem;font-size:.85rem}
+.bulk-tool-row{display:flex;align-items:center;justify-content:space-between;gap:.7rem;margin:.8rem 0 .65rem;padding:.7rem .8rem;border:1px solid color-mix(in srgb,var(--go) 20%,var(--line));border-radius:16px;background:linear-gradient(115deg,color-mix(in srgb,var(--go) 8%,var(--card)),var(--card));}
+.bulk-tool-hint{display:flex;align-items:center;gap:.5rem;min-width:0;color:var(--soft);font-size:.78rem;line-height:1.3}
+.bulk-hint-dot{display:grid;place-items:center;flex:0 0 1.5rem;height:1.5rem;border-radius:50%;background:color-mix(in srgb,var(--go) 14%,var(--card));color:var(--go);font-weight:900}
+.bulk-tool{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;flex:0 0 auto;padding:.58rem .85rem;border:1px solid color-mix(in srgb,var(--go) 35%,var(--line));border-radius:999px;background:var(--card);color:var(--go);font-size:.82rem;font-weight:800;box-shadow:0 4px 14px #211a4518;transition:transform .2s,box-shadow .2s,background .2s}
+.bulk-tool:hover{transform:translateY(-2px);box-shadow:0 8px 20px #211a4525;background:color-mix(in srgb,var(--go) 9%,var(--card))}
+.bulk-tool-symbol{font-size:1.25rem;line-height:1;display:inline-block;transition:transform .5s}
+.bulk-tool:hover .bulk-tool-symbol{transform:rotate(-65deg)}
+.bulk-dialog{width:min(29rem,calc(100vw - 2rem));max-width:29rem;text-align:left;padding:1.25rem;border:1px solid var(--line);border-radius:24px;background:var(--card);color:var(--ink);box-shadow:0 24px 80px #0005}
+.bulk-dialog[open]{animation:bulk-pop .28s cubic-bezier(.2,.85,.25,1)}
+.bulk-dialog::backdrop{background:#100b2677;backdrop-filter:blur(7px)}
+@keyframes bulk-pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.bulk-head{display:flex;align-items:center;gap:.8rem}
+.bulk-head h2{margin:0;font-size:1.25rem;letter-spacing:-.02em}
+.bulk-head p{margin:.15rem 0 0;font-size:.9rem}
+.bulk-icon{display:grid;place-items:center;width:2.8rem;height:2.8rem;flex:0 0 2.8rem;border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--go) 20%,var(--card)),color-mix(in srgb,var(--go) 7%,var(--card)));color:var(--go);font-size:1.8rem}
+.bulk-actions{display:flex;gap:.5rem;margin:1rem 0 .65rem;flex-wrap:wrap}
+.bulk-actions button{font-size:.8rem;font-weight:750;padding:.48rem .75rem;border-radius:999px}
+.bulk-actions button:hover{border-color:var(--go)}
+.bulk-list{display:grid;gap:.48rem;max-height:min(42vh,19rem);overflow:auto;padding:.15rem .1rem}
+.bulk-choice{display:flex;align-items:center;gap:.7rem;padding:.72rem .8rem;border:1px solid var(--line);border-radius:14px;background:var(--bg);cursor:pointer;transition:border-color .18s,background .18s,transform .18s;animation:bulk-choice-in .24s both}
+.bulk-choice:nth-child(2){animation-delay:.025s}.bulk-choice:nth-child(3){animation-delay:.05s}.bulk-choice:nth-child(4){animation-delay:.075s}.bulk-choice:nth-child(5){animation-delay:.1s}.bulk-choice:nth-child(6){animation-delay:.125s}
+@keyframes bulk-choice-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.bulk-choice:hover{border-color:var(--go);transform:translateY(-1px)}
+.bulk-choice:has(input:checked){border-color:var(--go);background:color-mix(in srgb,var(--go) 9%,var(--bg));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--go) 40%,transparent)}
+.bulk-choice input{width:1.15rem;height:1.15rem;flex:0 0 1.15rem;accent-color:var(--go)}
+.bulk-choice span{font-weight:700}
+.bulk-choice small{display:block;color:var(--soft);font-weight:400}
+.bulk-count{margin:.75rem 0 0;padding:.6rem .75rem;border-radius:12px;background:color-mix(in srgb,var(--go) 8%,var(--bg));font-size:.85rem;color:var(--soft)}
+.bulk-count strong{color:var(--ink);font-size:1rem}
+.bulk-footer{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.bulk-footer button{padding:.65rem .9rem;border-radius:12px}
+.bulk-footer .main{color:white}
+.bulk-footer .main:not(:disabled){box-shadow:0 5px 14px color-mix(in srgb,var(--go) 30%,transparent)}
+@media(max-width:420px){.bulk-tool-row{align-items:flex-start;flex-direction:column}.bulk-tool{align-self:flex-end}.bulk-tool-hint{font-size:.76rem}}
+nav{max-width:34rem;margin:auto;padding:.75rem 1rem 0;text-align:right}
+dialog button{margin:.25rem}
+dialog input{width:6rem;padding:.5rem;background:var(--bg);border:2px solid var(--line);border-radius:10px}
+.task{background:var(--card);border-radius:18px;padding:1rem;margin:.75rem 0;display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center}
+.task small{color:var(--soft);display:block}
+.bar{grid-column:1/-1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);transition:width .5s}
+.add{display:flex;gap:.5rem;margin:1.5rem 0}
+.add input{flex:1;min-width:0;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:.7rem}
+dialog{background:var(--card);color:var(--ink);border:3px solid var(--sun);border-radius:22px;max-width:20rem;text-align:center}
+dialog::backdrop{background:#0009}
+body{background:linear-gradient(135deg,var(--bg),color-mix(in srgb,var(--go) 28%,var(--bg)),color-mix(in srgb,var(--sun) 30%,var(--bg)),var(--bg)) fixed;background-size:300% 300%;animation:flow 14s ease infinite alternate}
+@keyframes flow{to{background-position:100% 100%}}
+.opt,.task{animation:pop .5s cubic-bezier(.3,1.5,.5,1) backwards}
+.still .task{animation:none}
+@keyframes pop{from{opacity:0;transform:translateY(25px) scale(.9)}}
+.opt:nth-of-type(2),.task:nth-of-type(3){animation-delay:.08s}
+.opt:nth-of-type(3),.task:nth-of-type(4){animation-delay:.16s}
+.opt:nth-of-type(4),.task:nth-of-type(5){animation-delay:.24s}
+button:hover:not(:disabled){transform:translateY(-3px) scale(1.02)}
+.bit{position:fixed;pointer-events:none;font-size:1.4rem;z-index:9}
+.sol{position:absolute;right:1rem;top:0;width:52px;height:52px;border-radius:50%;background:var(--sun);box-shadow:0 0 35px 12px var(--sun);font:normal 52px/1 sans-serif}
+body.storm{--bg:#0d1020;--card:#1b2034;--ink:#eef1ff;--soft:#a9b0cc;--line:#323a5a;--go:#8ea2ff;color:var(--ink);color-scheme:dark}
+.storm .sol{background:none;box-shadow:inset -15px 7px 0 #f4f1d0;filter:drop-shadow(0 0 10px #f4f1d0)}
+body.storm:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(1.5px 1.5px at 20px 30px,#fff,#0000),radial-gradient(1px 1px at 90px 80px,#fff,#0000),radial-gradient(2px 2px at 150px 20px,#f4f1d0,#0000),radial-gradient(1px 1px at 60px 130px,#fff,#0000);background-size:180px 160px;animation:twinkle 1.5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+.storm:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 23px,#9fc2ff55 23px 25px),repeating-linear-gradient(105deg,transparent 0 41px,#9fc2ff33 41px 42px);background-size:100px 373px,170px 251px;animation:rain .5s linear infinite}
+@keyframes rain{to{background-position:-100px 373px,-170px 251px}}
+.storm .run g{animation:none}
+.storm .run .body{transform-origin:42px 66px;transform:translateY(33px) rotate(-22deg);animation:drop 1.8s both}
+.storm .run .leg{transform:rotate(-66deg);animation:legs 1.8s both}
+.storm .run .leg.o{transform:rotate(-52deg)}
+.storm .run .arm.o{transform:rotate(55deg);animation:flail .3s 6 alternate}
+.storm .run .hold{transform-origin:49px 40px;transform:rotate(25deg)}
+.storm .run .book{transform:translate(12px,8px) rotate(20deg);transform-origin:66px 53px;animation:toss 1.8s both}
+.dizzy,.dust{opacity:0}
+.storm .run .dizzy{opacity:1;transform-origin:55px 4px;animation:spin 1s 1.8s linear infinite}
+.storm .run .dust{animation:puff .5s .45s 2}
+@keyframes drop{0%{transform:none;animation-timing-function:ease-in}28%{transform:translateY(33px) rotate(-22deg);animation-timing-function:ease-out}50%{transform:translateY(2px) rotate(-12deg);animation-timing-function:ease-in}70%{transform:translateY(33px) rotate(-26deg);animation-timing-function:ease-out}84%{transform:translateY(19px) rotate(-18deg);animation-timing-function:ease-in}100%{transform:translateY(33px) rotate(-22deg)}}
+@keyframes legs{0%{transform:none}28%,100%{transform:rotate(-66deg)}50%{transform:rotate(-95deg)}70%{transform:rotate(-60deg)}}
+@keyframes flail{to{transform:rotate(-110deg)}}
+@keyframes toss{0%{transform:none}35%{transform:translate(8px,-48px) rotate(200deg)}70%{transform:translate(14px,14px) rotate(380deg)}84%{transform:translate(13px,-2px) rotate(370deg)}100%{transform:translate(12px,8px) rotate(380deg)}}
+@keyframes spin{50%{transform:scaleX(-1)}}
+@keyframes puff{50%{opacity:.8}}
+.storm .mouth{transform:scaleY(-1);transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.add{display:block;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.1rem;box-shadow:0 12px 30px #0002}
+.add h3{margin:0 0 .7rem}
+.add .row{display:flex;gap:.5rem;margin-top:.6rem;flex-wrap:wrap}
+.add input{width:100%}
+.add select{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:.6rem}
+.add .row .main{flex:1}
+.chip{font-size:.85rem;padding:.35rem .8rem;border-radius:99px}
+.bit{width:9px;height:9px;border-radius:3px}
+.flight{position:fixed;left:0;top:28%;z-index:8;display:flex;align-items:center;pointer-events:none;white-space:nowrap}
+.flight i{width:30px;height:2px;background:var(--ink)}
+.paper{padding:.8rem 1.1rem;font-weight:800;font-size:1.2rem;background:#fff;border:3px solid #1f9d55;color:#146c3a;border-radius:4px;box-shadow:0 8px 20px #0004}
+.paper.lose{border-color:#c0392b;color:#a52a1d}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--card);border:2px solid var(--sun);border-radius:99px;padding:.35rem 1rem;margin-bottom:.5rem}
+
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:1.2rem 0}
+.mode-card{padding:1rem;text-align:left;border:2px solid var(--line);border-radius:18px;background:var(--card)}
+.mode-card[aria-pressed=true]{border-color:var(--go);box-shadow:inset 0 0 0 1px var(--go)}
+.mode-card strong,.mode-card small{display:block}
+.mode-card small{color:var(--soft);margin-top:.35rem}
+.overview{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1rem;margin:1rem 0;box-shadow:0 10px 28px #0000000b}.overview-top{display:flex;justify-content:space-between;gap:.7rem;align-items:center}.overview .bar{margin-top:.65rem}.overview .bar i{background:linear-gradient(90deg,var(--go),var(--sun))}.section-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem;margin:1rem 0;box-shadow:0 8px 24px #0000000b}
+.task-head{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.detail-link{font-size:.76rem;padding:.15rem .5rem;border:1px solid var(--line);border-radius:99px;background:transparent;color:var(--soft)}
+.task details{grid-column:1/-1;margin-top:-.15rem}
+.task details p{font-size:.88rem;margin:.45rem 0 0}
+.advice-panel{background:color-mix(in srgb,var(--go) 8%,var(--card));border:1px solid var(--line);border-radius:18px;padding:1rem;margin:1rem 0}
+.advice-panel h3{margin:.1rem 0 .45rem}
+.advice-panel p{margin:.35rem 0}
+.reason-list{display:grid;gap:.5rem;text-align:left;margin:1rem 0}
+.reason-list label{display:flex;gap:.6rem;align-items:flex-start;background:var(--bg);padding:.65rem;border-radius:12px}
+.reason-list input{margin-top:.35rem}
+textarea{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:.7rem;width:100%;min-height:90px}
+#menu .item{min-height:62px}
+@media(max-width:380px){.mode-grid{grid-template-columns:1fr}main{padding-inline:.8rem}}
+
+
+/* Statistics, goal selection and clear interactive affordances */
+#menu .item{cursor:pointer}
+.detail-link{display:inline-flex;align-items:center;gap:.3rem;cursor:pointer;user-select:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.detail-link:hover,.detail-link:focus-visible{background:color-mix(in srgb,var(--go) 12%,var(--card));color:var(--go);border-color:var(--go);transform:translateY(-1px);outline:none}
+.detail-link:active{transform:scale(.97)}
+.task details[open] .detail-link{background:color-mix(in srgb,var(--go) 12%,var(--card));color:var(--go);border-color:var(--go)}
+.goal-intro{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:.6rem 0 1rem}
+.goal-count{font-size:.82rem;color:var(--soft);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:.35rem .7rem}
+.opt.goal-opt{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:.8rem;padding:1rem;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 5px 18px #00000008}
+.goal-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--go) 12%,var(--card));font-size:1.35rem}
+.goal-copy strong,.goal-copy small{display:block}
+.goal-copy small{color:var(--soft);font-size:.82rem;margin-top:.15rem}
+.goal-check{width:23px;height:23px;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:.75rem}
+.opt.goal-opt[aria-pressed=true] .goal-check{background:var(--go);color:white;border-color:var(--go)}
+.stats-hero{background:linear-gradient(130deg,var(--go),color-mix(in srgb,var(--go) 65%,#13a89e));color:white;border-radius:22px;padding:1.2rem;margin:1rem 0;box-shadow:0 14px 32px #0002}
+.stats-hero p{color:#ffffffc9;margin:.25rem 0}
+.stats-hero strong{font-size:2.5rem;line-height:1.1}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.stat-tile{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:.9rem;min-width:0}
+.stat-tile span{display:block;color:var(--soft);font-size:.8rem}
+.stat-tile strong{display:block;font-size:1.45rem;margin-top:.15rem}
+.week-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.45rem;align-items:end;height:145px;padding:.8rem .5rem .4rem;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.week-col{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:.35rem;min-width:0}
+.week-track{height:94px;width:100%;max-width:25px;background:var(--line);border-radius:99px;display:flex;align-items:end;overflow:hidden}
+.week-fill{width:100%;border-radius:99px;background:linear-gradient(0deg,var(--go),#13a89e);transition:height .7s cubic-bezier(.2,.8,.2,1)}
+.week-col small{font-size:.68rem;color:var(--soft)}
+.stats-note{font-size:.82rem;color:var(--soft)}
+@media(max-width:380px){.opt.goal-opt{grid-template-columns:38px 1fr auto;padding:.75rem}.goal-icon{width:36px;height:36px}}
+
+
+.calendar-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1rem;margin:1rem 0}
+.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.8rem}
+.calendar-head h3{margin:0;font-size:1.05rem;text-transform:capitalize}
+.calendar-nav{display:flex;gap:.4rem}
+.calendar-nav button,.calendar-day{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px}
+.calendar-nav button{width:38px;height:38px;font-size:1.1rem;cursor:pointer}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem}
+.calendar-weekday{text-align:center;color:var(--soft);font-size:.72rem;padding:.35rem 0}
+.calendar-day{min-height:43px;display:flex;align-items:center;justify-content:center;position:relative;font:inherit;font-size:.86rem;cursor:pointer;transition:transform .16s,border-color .16s,background .16s}
+.calendar-day:hover{transform:translateY(-2px);border-color:var(--go)}
+.calendar-day.outside{opacity:.32}
+.calendar-day.today{outline:2px solid color-mix(in srgb,var(--go) 45%,transparent);outline-offset:1px}
+.calendar-day.selected{background:var(--go);border-color:var(--go);color:white;font-weight:800}
+.calendar-day.has-data:after{content:"";position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:#13a89e}
+.calendar-day.selected.has-data:after{background:white}
+.calendar-legend{display:flex;gap:1rem;flex-wrap:wrap;color:var(--soft);font-size:.78rem;margin-top:.7rem}
+.calendar-legend span{display:flex;align-items:center;gap:.35rem}
+.calendar-dot{width:7px;height:7px;border-radius:50%;background:#13a89e;display:inline-block}
+.day-detail{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1rem;margin:.8rem 0 1rem;animation:calendarIn .22s ease-out}
+.day-detail h3{margin:.1rem 0 .7rem}
+.day-task{display:flex;justify-content:space-between;align-items:center;gap:.7rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
+.day-task:last-child{border-bottom:0}
+.day-task small{color:var(--soft);display:block}
+.day-count{font-weight:800;white-space:nowrap}
+.day-empty{color:var(--soft);font-size:.9rem}
+@keyframes calendarIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+
+/* Guide contextuel : une bulle extérieure reliée à l'élément expliqué */
+.tour-highlight{position:relative;z-index:1002!important;outline:3px solid var(--sun)!important;outline-offset:5px;border-radius:13px;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--sun) 55%,transparent))}
+#tour-card{position:fixed;z-index:1100;width:min(350px,calc(100vw - 28px));padding:1rem 1.05rem;background:#fff;color:#211a45;border:1px solid #e7e4f0;border-top:4px solid var(--go);border-radius:18px;box-shadow:0 14px 45px #0003;text-align:left;opacity:0;transform:translateY(7px) scale(.98);transition:opacity .18s ease,transform .18s ease}
+#tour-card.visible{opacity:1;transform:translateY(0) scale(1)}
+#tour-card:after{content:"";position:absolute;width:13px;height:13px;background:#fff;border:1px solid #e7e4f0;transform:rotate(45deg)}
+#tour-card.arrow-left:after{left:-7px;top:var(--arrow-y,28px);border-top:0;border-right:0}
+#tour-card.arrow-right:after{right:-7px;top:var(--arrow-y,28px);border-bottom:0;border-left:0}
+#tour-card.arrow-top:after{top:-7px;left:var(--arrow-x,28px);border-right:0;border-bottom:0}
+#tour-card.arrow-bottom:after{bottom:-7px;left:var(--arrow-x,28px);border-left:0;border-top:0}
+.tour-top{display:flex;justify-content:space-between;align-items:center;color:#77718c;font-size:.76rem;font-weight:800;letter-spacing:.06em}
+.tour-progress{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin:.65rem 0 .8rem}.tour-progress i{display:block;height:100%;background:var(--go);transition:width .25s}
+#tour-card h2{margin:.25rem 0;font-size:1.22rem}#tour-card p{margin:.45rem 0 .8rem;font-size:.94rem;line-height:1.45}
+.tour-actions{display:flex;justify-content:space-between;gap:.45rem;flex-wrap:wrap}.tour-actions button{flex:1;padding:.6rem .7rem}
+#tour-card .tour-skip{border:0;background:transparent;color:#77718c;padding:.45rem .2rem;font-size:.85rem}
+#tour-card .tour-close{border:0;background:transparent;color:#77718c;padding:.2rem .4rem;font-size:1.15rem}
+#tour-card{backdrop-filter:blur(14px);box-shadow:0 20px 55px #17102e35,0 3px 12px #00000012}
+#tour-card .tour-top span:first-child{color:var(--go);font-size:.7rem;letter-spacing:.12em}
+#tour-card .tour-progress{height:6px;background:color-mix(in srgb,var(--go) 13%,var(--line))}
+#tour-card .tour-progress i{background:linear-gradient(90deg,var(--go),var(--sun));border-radius:9px}
+#tour-card h2{letter-spacing:-.025em}
+#tour-card .tour-actions .main{box-shadow:0 5px 14px color-mix(in srgb,var(--go) 25%,transparent)}
+#tour-card .tour-skip{font-weight:700}
+#tour-card .tour-close:hover,#tour-card .tour-skip:hover{color:var(--go)}
+#tour-card p{color:#5f5a70}
+
+.plan-intro{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--go);padding:.85rem 1rem;border-radius:14px;margin:.7rem 0 1rem;min-height:72px}
+.plan-intro strong{display:block;color:var(--ink)}.plan-intro p{margin:.2rem 0 0;color:var(--soft)}.typing-cursor{display:inline-block;width:2px;height:1em;background:var(--go);vertical-align:middle;margin-left:2px;animation:blink .8s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+#help-launch{position:fixed;right:1rem;bottom:1rem;z-index:20;border-radius:999px;box-shadow:0 8px 24px #0003;background:var(--go);color:white;border-color:var(--go);font-weight:800}
+@media(max-width:520px){#tour-card{width:min(330px,calc(100vw - 24px));padding:.85rem}.tour-actions button{font-size:.88rem}}
+
+
+/* Variante B : bulles d’aide plus éditoriales et faciles à scanner */
+#tour-card{border:1px solid #e8e5f1;border-top:5px solid #6a55df;border-radius:20px;padding:1.1rem 1.15rem;box-shadow:0 22px 60px #17102e30,0 5px 16px #00000012}
+#tour-card .tour-top span:first-child{display:inline-flex;align-items:center;gap:.35rem;background:#f1efff;color:#5944c8;padding:.28rem .55rem;border-radius:999px;font-size:.68rem;letter-spacing:.09em}
+#tour-card .tour-progress{margin:.8rem 0 .95rem;background:#eeecf5}
+#tour-card h2{font-size:1.28rem;line-height:1.2;color:#211a45;margin:.35rem 0 .45rem}
+#tour-card p{font-size:.96rem;line-height:1.5;color:#625d73;margin:.35rem 0 .95rem}
+#tour-card .tour-actions{gap:.6rem}
+#tour-card .tour-actions button{border-radius:12px;min-height:42px;font-weight:700}
+#tour-card .tour-actions button:not(.main){background:#f5f4fa;border-color:#e9e6f1;color:#514b67}
+#tour-card .tour-actions .main{background:linear-gradient(110deg,#5b43d6,#8068ee);border-color:transparent;color:#fff;box-shadow:0 7px 18px #5b43d638}
+#tour-card .tour-skip{display:block;margin:.25rem auto 0;padding:.45rem .7rem}
+@media(prefers-reduced-motion:no-preference){#tour-card.visible{animation:hintIn .24s cubic-bezier(.2,.8,.2,1) both}@keyframes hintIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}}
+
+#help-launch{left:1rem;right:auto}
+#next,#mode-next{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:20;min-height:48px;border-radius:999px;box-shadow:0 8px 24px #0003}
+main{padding-bottom:6rem}
+.ctrl{display:flex;flex-direction:column;gap:.35rem;align-items:stretch}.ctrl button{padding:.5rem .8rem;font-size:.9rem}
+.reps{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-size:.82rem;color:var(--soft)}
+.reps b{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;border:2px solid var(--line)}
+.reps b.on{background:var(--sun);border-color:var(--sun);color:#211a45}
+.reps b.new{animation:boing .7s cubic-bezier(.3,2,.5,1)}
+@keyframes boing{from{transform:scale(0) rotate(-180deg)}}
+.timer{grid-column:1/-1;text-align:center;padding:.6rem;border-radius:14px;background:color-mix(in srgb,var(--go) 10%,var(--card))}
+.timer strong{display:block;font-size:2.4rem;font-variant-numeric:tabular-nums}
+.timer .bar i{background:linear-gradient(90deg,var(--go),#13a89e);transition:width .25s linear}
+.presets{display:flex;flex-wrap:wrap;justify-content:center}
+#menu{touch-action:pan-y;user-select:none;overscroll-behavior:contain}
+.lock,.edit-del{display:inline-block;font-size:.75rem;padding:.15rem .6rem;border-radius:99px}
+.lock{background:color-mix(in srgb,var(--go) 12%,var(--card));color:var(--go);font-weight:800}
+.edit-del{color:#c0392b}
+#nudge{position:fixed;left:50%;top:calc(.75rem + env(safe-area-inset-top,0px));translate:-50% 0;z-index:900;width:min(24rem,calc(100vw - 1.5rem));padding:.9rem 1rem;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:18px;box-shadow:0 18px 45px #0004;animation:drop-in .45s cubic-bezier(.3,1.5,.5,1)}
+#nudge p{margin:.15rem 0 .6rem}#nudge button{padding:.4rem .9rem;margin-right:.4rem;font-size:.85rem}
+#nudge i{display:block;height:3px;margin-top:.6rem;background:var(--sun);border-radius:9px;transform-origin:left;animation:drain 12s linear forwards}
+@keyframes drop-in{from{opacity:0;transform:translateY(-120%)}}
+@keyframes drain{to{transform:scaleX(0)}}
+</style>
+</head>
+<body>
+<nav><button onclick="document.getElementById('mode-label').textContent='Ton mode : '+(S.mode==='firm'?'défi cadré':'standard');menu.showModal()">☰ Menu</button></nav>
+<main id="app"></main>
+<dialog id="menu"><h2>Élan</h2><p id="mode-label">Ton mode : standard</p>
+<button class="item" onclick="menu.close();draw();scrollTo(0,0)"><span class="ico">✓</span><span><b>Mes tâches</b><small>Reprendre ma journée</small></span></button>
+<button class="item" onclick="menu.close();showAdvice();scrollTo(0,0)"><span class="ico">✦</span><span><b>Conseils &amp; motivation</b><small>Un coup de pouce adapté à ta journée</small></span></button>
+<button class="item" onclick="menu.close();showStats();scrollTo(0,0)"><span class="ico">▥</span><span><b>Statistiques</b><small>Voir tes progrès et ta régularité</small></span></button>
+<button class="item" onclick="menu.close();startTutorial(true);scrollTo(0,0)"><span class="ico">ⓘ</span><span><b>Aide &amp; guide interactif</b><small>Comprendre chaque élément de ton plan</small></span></button>
+<details><summary class="item"><span><b>À propos</b><small>Comment ça marche</small></span></summary><p>Un petit pas chaque jour. Valide tes tâches, suis ta progression et atteins 30 pour débloquer une récompense. Une erreur ? Corrige ton compteur avec « Modifier ».</p></details>
+<button class="item" id="rem"><span><b id="rem-t"></b><small>Encouragements pour les tâches restantes</small></span></button>
+<button class="item" onclick="menu.close()"><span><b>Fermer</b></span></button></dialog>
+<dialog id="ed"><h2>Modifier le compteur</h2><p id="en"></p><input id="ev" type="number" min="0" max="9999" aria-label="Compteur"><br><button class="main" id="es">Enregistrer</button><button id="ez">Remettre à 0</button><button onclick="ed.close()">Annuler</button></dialog>
+<dialog id="bulk-ed" class="bulk-dialog">
+  <div class="bulk-head"><span class="bulk-icon" aria-hidden="true">↺</span><div><h2>Réinitialiser des tâches</h2><p>Sélectionne les tâches, puis valide ici pour remettre leurs compteurs à zéro.</p></div></div>
+  <div class="bulk-actions"><button type="button" id="bulk-all">Tout sélectionner</button><button type="button" id="bulk-none">Tout désélectionner</button></div>
+  <div id="bulk-list" class="bulk-list"></div>
+  <p class="bulk-count" id="bulk-count" aria-live="polite">0 tâche sélectionnée</p>
+  <div class="bulk-footer"><button type="button" onclick="document.getElementById('bulk-ed').close()">Annuler</button><button type="button" class="main" id="bulk-confirm" disabled>Remettre à zéro</button></div>
+</dialog>
+
+<dialog id="reflect">
+  <h2>On ajuste, pas de jugement.</h2>
+  <p>Tu as eu plusieurs journées difficiles. Qu’est-ce qui t’a surtout freiné ? Tu peux choisir plusieurs réponses.</p>
+  <div class="reason-list" id="reasons">
+    <label><input type="checkbox" value="Tâches trop nombreuses ou trop longues">Trop de tâches ou des tâches trop longues</label>
+    <label><input type="checkbox" value="Manque d’énergie ou sommeil insuffisant">Manque d’énergie ou sommeil insuffisant</label>
+    <label><input type="checkbox" value="Distractions ou téléphone">Distractions ou téléphone</label>
+    <label><input type="checkbox" value="Je ne savais pas par où commencer">Je ne savais pas par où commencer</label>
+    <label><input type="checkbox" value="Stress ou événement personnel difficile">Stress ou événement personnel difficile</label>
+    <label><input type="checkbox" value="Manque d’envie ou de motivation">Manque d’envie ou de motivation</label>
+  </div>
+  <label for="reflection-note"><b>Autre chose à me dire ?</b></label>
+  <textarea id="reflection-note" placeholder="Explique avec tes mots, si tu veux…"></textarea>
+  <p><button class="main" id="reflection-save">Créer mon conseil</button> <button onclick="reflect.close()">Plus tard</button></p>
+</dialog>
+
+<dialog id="dur"><h2>Durée de la tâche</h2><p id="dn"></p><div class="presets"><button onclick="dv.value=5">5 min</button><button onclick="dv.value=15">15 min</button><button onclick="dv.value=30">30 min</button><button onclick="dv.value=45">45 min</button><button onclick="dv.value=60">60 min</button></div><p><input id="dv" type="number" min="1" max="600" aria-label="Minutes"> min</p><button class="main" id="ds">Enregistrer</button><button id="d0">Sans minuteur</button><button onclick="dur.close()">Annuler</button></dialog>
+<dialog id="win"><h2 id="wt"></h2><p id="wp"></p><button class="main" onclick="win.close()">Je continue</button></dialog>
+<aside id="tour-card" role="dialog" aria-live="polite" aria-labelledby="tour-title" hidden><div class="tour-top"><span>GUIDE EXPRESS</span><span id="tour-count">1 / 6</span><button class="tour-close" id="tour-close" aria-label="Fermer le guide">×</button></div><div class="tour-progress"><i id="tour-progress-fill" style="width:16.6%"></i></div><h2 id="tour-title">Bienvenue sur Élan</h2><p id="tour-copy"></p><div class="tour-actions"><button id="tour-back">Retour</button><button class="main" id="tour-next">Suivant</button></div><button class="tour-skip" id="tour-skip">Passer le guide</button></aside>
+<button id="help-launch" onclick="startTutorial(true)" aria-label="Ouvrir le guide d’aide">ⓘ Aide</button>
+<script>
+const Q=[
+["Quels sont tes objectifs ?",true,["Réussir mes études","Être plus en forme","Mieux m’organiser","Apprendre à coder"]],
+["Combien de temps par jour pour tes objectifs ?",false,["15 minutes","30 minutes","1 heure"]],
+["Quand as-tu le plus d’énergie ?",false,["Le matin","L’après-midi","Le soir"]]];
+const G=[["","Réviser un cours"],["","Bouger ou marcher"],["","Préparer la liste de demain"],["","Pratiquer le code"]];
+const BASE=[["","Boire un verre d’eau",6],["","Ranger ton lit",1],["","Te brosser les dents",2],["","Te coucher à l’heure",1]];
+const MOTS=["Chaque petit pas compte.","Tu l’as fait, même sans motivation.","Ta régularité devient ta force.","Sois fier de toi et continue."];
+let S={step:-2,mode:"standard",failCount:0,reflectionDone:false,a:[[],[],[]],tasks:null,day:""};
+try{S={...S,...JSON.parse(localStorage.getItem("elan"))}}catch(e){} S.history=Array.isArray(S.history)?S.history:[];
+const app=document.getElementById("app"),win=document.getElementById("win");
+const save=()=>{try{localStorage.setItem("elan",JSON.stringify(S))}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const task=(i,n,max)=>({i,n,max,c:0,t:0});
+const TASK_TIPS={
+ "Boire un verre d’eau":"Bois selon ta soif, tranquillement et régulièrement. Évite de boire une grande quantité d’un coup.",
+ "Bouger ou marcher":"Choisis un mouvement adapté à ton énergie. Stoppe en cas de douleur, de malaise ou d’épuisement.",
+ "Te coucher à l’heure":"Vise une heure réaliste et régulière. Le sommeil passe avant une liste de tâches trop longue.",
+ "Réviser un cours":"Travaille par petites sessions et fais des pauses pour garder l’esprit frais.",
+ "Ranger ton lit":"Quelques minutes suffisent : l’objectif est de commencer la journée, pas la perfection.",
+ "Te brosser les dents":"Brosse doucement avec une brosse adaptée. Inutile d’appuyer fort."
+};
+const tipFor=n=>TASK_TIPS[n]||"Adapte cette tâche à ton âge, ton énergie et tes capacités. Si elle provoque une douleur, un malaise ou un stress important, arrête-toi et ajuste-la.";
+function build(){
+ const [g,t,m]=S.a;
+ S.tasks=g.map(k=>task(G[k][0],G[k][1]+(k<2||k==3?" ("+Q[1][2][t[0]]+" au total)":""),1)).concat(BASE.map(b=>task(...b)));
+ S.moment=Q[2][2][m[0]].toLowerCase();
+}
+function prep(x){if(x.m!==undefined)return;const a=x.n.match(/(\d+) minutes/);x.m=a?+a[1]:/1 heure/.test(x.n)?60:0;x.n=x.n.replace(/ \([^)]*au total\)/,"")}
+const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(t/3600);return (h?h+":":"")+String(Math.floor(t/60)%60).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
+const rest=x=>x.end?x.end-Date.now():x.rest;
+function credit(x){x.t++;x.c++;x.end=x.rest=null;S.fail=false}
+function settle(before){let last=null;S.tasks.forEach((x,k)=>{if(x.end&&x.end<=Date.now()&&x.end<before){credit(x);last=k}});return last}
+function after(k){
+ const x=S.tasks[k],all=S.tasks.every(t=>t.t>=t.max)&&!S.dayCelebrated;if(all)S.dayCelebrated=true;save();app.classList.add("still");
+ const was=app.querySelector(".run")?.style.left,typed=document.getElementById("new")?.value;plan();if(typed)document.getElementById("new").value=typed;
+ const run=app.querySelector(".run"),end=run.style.left,el=app.querySelectorAll(".task")[k],r=el.getBoundingClientRect();
+ if(was){run.style.left=was;run.getBoundingClientRect();run.style.left=end}
+ el.querySelectorAll(".reps b.on")[Math.min(x.t,8)-1]?.classList.add("new");party(r.left+r.width/2,r.top+40);if(all)fly(true);
+ if(x.c%30==0){wt.textContent="Bravo, 30 de discipline gagnés !";wp.textContent=x.n+" : "+x.c+" réussites. "+MOTS[(x.c/30-1)%4]+" Nouvelle limite : "+(x.c+30)+".";win.showModal()}
+}
+function ctrl(x,k){
+ const b=(a,t,c="")=>`<button class="${c}" data-a="${a}" data-k="${k}">${t}</button>`;
+ if(x.end||x.rest)return b(x.end?"pause":"go",x.end?"Pause":"Reprendre","main")+b("stop","Annuler");
+ if(x.m)return b("go",x.t>=x.max?"Encore une fois":"Démarrer","main")+(fixed(x)?"":b("dur",x.m+" min · changer"));
+ return `<button class="main" data-a="ok" data-k="${k}" ${x.t>=x.max?"disabled":""}>${x.t>=x.max?"Fait":"Valider"}</button>`+(fixed(x)?"":b("dur","+ Minuteur"));
+}
+function reps(x){const n=Math.min(8,Math.max(3,x.max,x.t));return `<div class="reps">${Array.from({length:n},(_,i)=>`<b class="${i<x.t?"on":""}">${i+1}</b>`).join("")}<span>Aujourd’hui : ${x.t} · Au total : ${x.c} fois</span></div>`}
+function timer(x,k){return x.end||x.rest?`<div class="timer" id="tm${k}"><strong>${fmt(rest(x))}</strong><div class="bar"><i style="width:${100-rest(x)/x.len*100}%"></i></div><small>${x.end?"En cours, reste concentré":"En pause"}</small></div>`:""}
+setInterval(()=>{if(!S.tasks||!app.querySelector(".task"))return;S.tasks.forEach((x,k)=>{if(!x.end)return;if(x.end<=Date.now()){credit(x);try{navigator.vibrate?.([200,100,200])}catch(e){}after(k);return}
+ const el=document.getElementById("tm"+k);if(el){el.querySelector("strong").textContent=fmt(rest(x));el.querySelector("i").style.width=100-rest(x)/x.len*100+"%"}})},250);
+const fixed=x=>!x.custom&&BASE.some(b=>b[1]===x.n),own=x=>!fixed(x)&&!G.some(g=>g[1]===x.n);
+function modeScreen(){
+ app.innerHTML=`<p class="badge">Élan · ton rythme, tes règles</p><h1>Quel cadre te convient ?</h1>
+ <p>Choisis le niveau d’accompagnement. Les deux modes visent la régularité, sans culpabilisation.</p>
+ <div class="mode-grid">
+ <button class="mode-card" data-mode="standard" aria-pressed="${S.mode!=="firm"}"><strong>🌿 Standard</strong><small>Un rythme équilibré, des objectifs progressifs et des encouragements.</small></button>
+ <button class="mode-card" data-mode="firm" aria-pressed="${S.mode==="firm"}"><strong>⚡ Défi cadré</strong><small>Des rappels directs, des étapes précises et un suivi plus exigeant — toujours respectueux.</small></button>
+ </div>
+ <div class="advice-panel"><b>Notre règle :</b> la discipline doit t’aider, pas te rabaisser. Si ton plan ne fonctionne pas, on l’adapte.</div>
+ <button class="main" id="mode-next">Continuer</button>`;
+ app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{S.mode=b.dataset.mode;save();modeScreen()});
+ document.getElementById("mode-next").onclick=()=>{S.step=0;save();draw()};
+}
+function quiz(){
+ const [q,multi,o]=Q[S.step],sel=S.a[S.step];
+ const goalMeta=[
+ ["📚","Réussir mes études","Avancer dans tes cours et tes révisions."],
+ ["🌱","Être plus en forme","Construire une routine active et équilibrée."],
+ ["🗓️","Mieux m’organiser","Clarifier tes priorités et ton quotidien."],
+ ["💻","Apprendre à coder","Pratiquer régulièrement et progresser." ]
+ ];
+ app.innerHTML=`<div class="goal-intro"><span class="badge">Élan · étape ${S.step+1}/3</span><span class="goal-count">${sel.length} sélectionné(s)</span></div><h1>${q}</h1><p>${multi?"Choisis les domaines qui comptent pour toi. Tu pourras les ajuster plus tard.":"Choisis la réponse qui correspond le mieux à ton rythme."}</p>`+
+ o.map((x,k)=>{const meta=S.step===0?goalMeta[k]:null;return `<button class="opt ${meta?"goal-opt":""}" data-k="${k}" aria-pressed="${sel.includes(k)}">${meta?`<span class="goal-icon">${meta[0]}</span><span class="goal-copy"><strong>${x}</strong><small>${meta[2]}</small></span><span class="goal-check">${sel.includes(k)?"✓":""}</span>`:x}</button>`}).join("")+
+ `<p>${S.step?'<button id="back">Retour</button> ':""}<button class="main" id="next" ${sel.length?"":"disabled"}>${S.step<2?"Suivant":"Créer mon plan"}</button></p>`;
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,j=sel.indexOf(k);
+  if(multi){j<0?sel.push(k):sel.splice(j,1)}else sel[0]=k;save();quiz()});
+ next.onclick=()=>{S.step++;if(S.step>2)build();save();draw()};
+ const back=document.getElementById("back");if(back)back.onclick=()=>{S.step--;draw()};
+}
+function plan(){
+ const now=Date.now();
+ if(!S.start){S.start=now;save()}
+ const late=now-S.start;
+ S.tasks.forEach(prep);settle(S.start+DAY);
+ if(late>=DAY){const ok=late<2*DAY&&S.tasks.every(x=>x.t>=x.max);S.history=S.history||[];S.history.push({date:new Date(S.start).toISOString().slice(0,10),done:S.tasks.reduce((n,x)=>n+Math.min(x.t,x.max),0),total:S.tasks.reduce((n,x)=>n+x.max,0),success:ok,tasks:S.tasks.map(x=>({name:x.n,done:x.t,total:x.max}))});S.history=S.history.slice(-90);S.streak=ok?(S.streak||0)+1:0;S.fail=!ok;S.failCount=ok?0:(S.failCount||0)+1;S.reflectionDone=false;S.news=ok?(S.dayCelebrated?null:"ok"):"fail";S.dayCelebrated=false;S.tasks.forEach(x=>x.t=0);S.start+=Math.floor(late/DAY)*DAY;save()}
+ settle(Infinity);save();
+ document.body.classList.toggle("storm",!!S.fail);
+ const all=S.tasks.reduce((s,x)=>s+x.max,0),done=S.tasks.reduce((s,x)=>s+Math.min(x.t,x.max),0);
+ app.innerHTML=`<div class="badge"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2l3 6 6.5 1-4.8 4.5 1.2 6.5L12 17l-5.900 3 1.200-6.500L2.500 9 9 8z" fill="#ffb238"/></svg>Série : <b>${S.streak||0}</b> ${S.streak>1?"jours":"jour"}</div><section class="plan-intro" aria-live="polite"><strong id="intro-title"></strong><p id="intro-copy"></p></section><div class="sky"><i class="sol"></i><svg class="run" style="left:calc((100% - 90px) * ${done/all})" viewBox="0 0 90 110" role="img" aria-label="Une personne avec un sac à dos court sur la route"><g class="body" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ ${["o",""].map(o=>`<g class="leg ${o}"><path d="M42 66V83" stroke="${o?"#3d3470":"#51459a"}" stroke-width="10"/><g class="knee"><path d="M42 83V100" stroke="${o?"#3d3470":"#51459a"}" stroke-width="8"/><path d="M41 102h10" stroke="#ff6b57" stroke-width="7"/></g></g>`).join("")}
+ <g class="arm o"><path d="M49 40V53L60 58" stroke="#c98d68" stroke-width="6"/></g>
+ <rect x="25" y="34" width="20" height="28" rx="9" fill="#ffb238"/><path d="M30 50h10" stroke="#a86b00" stroke-width="3"/>
+ <path d="M50 39L43 65" stroke="#13a89e" stroke-width="17"/><path d="M43 36L54 43" stroke="#a86b00" stroke-width="4"/>
+ <circle cx="55" cy="21" r="11" fill="#e8ad86"/><path d="M44 22Q43 7 58 9Q68 11 66 18Q56 13 51 24Z" fill="#3b241c"/><circle cx="61" cy="21" r="1.6" fill="#211a45"/><path class="mouth" d="M59 27q3 2 5-1" stroke="#211a45" stroke-width="1.5"/>
+ <g class="hold"><path d="M49 40V53L62 56" stroke="#e8ad86" stroke-width="7"/><path d="M49 40V47" stroke="#13a89e" stroke-width="9"/>
+ <g class="book"><rect x="57" y="43" width="20" height="19" rx="2" fill="#fff8e1" stroke="#c0392b" stroke-width="2"/><path d="M67 44V61" stroke="#c0392b" stroke-width="1"/><path d="M59 48q1-2 2 0t2 0t2 0M59 52q1 2 3 0t3 0M59 56q2-2 3 0t2-1M69 55q1-2 2 0t3 0M69 59q2 1 3-1t2 1" stroke="#211a45" stroke-width=".8"/><circle cx="72" cy="49" r="3.2" stroke="#c0392b" stroke-width="1"/><circle cx="72" cy="49" r="1" fill="#c0392b" stroke="none"/></g></g></g>
+ <g class="dizzy" fill="#ffd54a"><circle cx="42" cy="5" r="2.5"/><circle cx="55" cy="0" r="2"/><circle cx="68" cy="6" r="2.5"/></g>
+ <g class="dust" fill="#c9cde0"><circle cx="22" cy="104" r="7"/><circle cx="33" cy="107" r="5"/><circle cx="60" cy="106" r="6"/></g></svg></div>
+ <h1>${done==all?"Journée réussie, bravo !":S.fail?(S.mode==="firm"?"Le défi est exigeant. Reprends une étape.":"Une journée difficile ne définit pas tes capacités."):"Cours vers tes objectifs"}</h1><p>Temps restant : <b id="clock">${left()}</b>${S.fail?"<br>Repars avec une action simple, sans chercher à tout rattraper.":""}</p><section class="overview"><div class="overview-top"><b>Progression du jour</b><strong>${Math.round(done/all*100)} %</strong></div><div class="bar"><i style="width:${done/all*100}%"></i></div><small>${done} tâche(s) validée(s) sur ${all}</small></section><div class="bulk-tool-row">
+  <div class="bulk-tool-hint"><span class="bulk-hint-dot" aria-hidden="true">↘</span><span>Pour corriger plusieurs compteurs, utilise ce raccourci.</span></div>
+  <button type="button" class="bulk-tool" id="open-bulk-reset" title="Réinitialiser une ou plusieurs tâches" aria-label="Ouvrir la réinitialisation des tâches"><span class="bulk-tool-symbol" aria-hidden="true">↺</span><span>Gérer les compteurs</span></button>
+</div><p>Garde tes objectifs pour ton meilleur moment : ${S.moment}.</p>`+
+ S.tasks.map((x,k)=>{const lim=(Math.floor(x.c/30)+1)*30;return `<div class="task"><div><div class="task-head">${esc(x.n)} <details><summary class="detail-link" title="Afficher les conseils et les limites">ⓘ Détails &amp; limites</summary><p>${esc(tipFor(x.n))}</p></details></div><small>${x.c}/${lim} · aujourd’hui ${x.t}/${x.max} ${fixed(x)?`<span class="lock">Essentiel · verrouillé</span>`:`<button class="edit" data-k="${k}" aria-label="Modifier le compteur">Modifier</button>`}${own(x)?` <button class="edit-del del" data-k="${k}">Supprimer</button>`:""}</small></div>
+ <div class="ctrl">${ctrl(x,k)}</div>${timer(x,k)}${reps(x)}<div class="bar"><i style="width:${(x.c%30)/30*100}%"></i></div></div>`}).join("")+
+ `${S.failCount>=2&&!S.reflectionDone?`<section class="advice-panel"><h3>On cherche ce qui bloque ?</h3><p>Deux journées difficiles ou plus : prends une minute pour identifier ce qui rend le plan compliqué.</p><button class="main" id="open-reflect">Faire le point</button></section>`:""}<section class="add"><h3>Nouvelle tâche</h3><input id="new" maxlength="60" placeholder="Que veux-tu accomplir ?" aria-label="Nouvelle tâche">
+ <div class="row">${["Lire 10 pages","Faire du sport","Méditer 5 minutes"].map(t=>`<button class="chip">${t}</button>`).join("")}</div>
+ <div class="row"><select id="qty" aria-label="Fois par jour">${[1,2,3,4,6,8].map(n=>`<option value="${n}">${n} fois par jour</option>`).join("")}</select><select id="mins" aria-label="Durée">${[0,5,15,30,45,60].map(n=>`<option value="${n}">${n?n+" min":"Sans minuteur"}</option>`).join("")}</select><button class="main" id="add">Ajouter la tâche</button></div></section><button id="reset">Refaire le questionnaire</button>`;
+ app.querySelectorAll(".edit").forEach(b=>b.onclick=()=>{const x=S.tasks[b.dataset.k],put=(v,z)=>{x.c=v;if(z)x.t=0;save();ed.close();app.classList.add("still");plan()};
+  en.textContent=x.n;ev.value=x.c;es.onclick=()=>put(Math.min(9999,Math.max(0,Math.floor(+ev.value)||0)));ez.onclick=()=>put(0,true);ed.showModal()});
+ const bulkDialog=document.getElementById("bulk-ed"),bulkList=document.getElementById("bulk-list");
+ const bulkCount=document.getElementById("bulk-count"),bulkConfirm=document.getElementById("bulk-confirm");
+ const updateBulkSelection=()=>{
+   const count=bulkList.querySelectorAll('input[type="checkbox"]:checked').length;
+   bulkCount.innerHTML=`<strong>${count}</strong> ${count===1?"tâche sélectionnée":"tâches sélectionnées"}`;
+   bulkConfirm.disabled=count===0;
+   bulkConfirm.textContent=count?`Confirmer la remise à zéro · ${count}`:"Remettre à zéro";
+ };
+ const openBulk=document.getElementById("open-bulk-reset");
+ if(openBulk)openBulk.onclick=()=>{
+   bulkList.innerHTML=S.tasks.map((x,i)=>fixed(x)?"":`<label class="bulk-choice"><input type="checkbox" value="${i}"><span>${esc(x.n)} <small>· ${x.c} au total, ${x.t} aujourd’hui</small></span></label>`).join("");
+   bulkList.querySelectorAll('input[type="checkbox"]').forEach(c=>c.addEventListener("change",updateBulkSelection));
+   document.getElementById("bulk-all").onclick=()=>{bulkList.querySelectorAll('input[type="checkbox"]').forEach(c=>c.checked=true);updateBulkSelection();};
+   document.getElementById("bulk-none").onclick=()=>{bulkList.querySelectorAll('input[type="checkbox"]').forEach(c=>c.checked=false);updateBulkSelection();};
+   updateBulkSelection();
+   bulkDialog.showModal();
+ };
+ bulkConfirm.onclick=()=>{
+   const selected=[...bulkList.querySelectorAll('input[type="checkbox"]:checked')].map(c=>S.tasks[+c.value]).filter(Boolean);
+   if(!selected.length)return;
+   selected.forEach(x=>{x.c=0;x.t=0;});
+   save();bulkDialog.close();app.classList.add("still");plan();
+ };
+ app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const k=+b.dataset.k,x=S.tasks[k],a=b.dataset.a;
+  const redraw=()=>{save();app.classList.add("still");plan()};
+  if(a=="ok"){if(x.t<x.max){credit(x);after(k)}return}
+  if(a=="go"){if(!x.rest)x.len=x.m*60000;x.end=Date.now()+(x.rest||x.len);x.rest=null}
+  if(a=="pause"){x.rest=Math.max(1,x.end-Date.now());x.end=null}
+  if(a=="stop")x.end=x.rest=null;
+  if(a=="dur"){dn.textContent=x.n;dv.value=x.m||30;const set=m=>{x.m=m;dur.close();redraw()};ds.onclick=()=>set(Math.min(600,Math.max(1,Math.round(+dv.value)||30)));d0.onclick=()=>set(0);dur.showModal();return}
+  redraw()});
+ app.querySelectorAll(".del").forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Confirmer la suppression";return}
+  S.tasks.splice(+b.dataset.k,1);save();app.classList.add("still");plan()});
+ const reflectBtn=document.getElementById("open-reflect");
+ if(reflectBtn)reflectBtn.onclick=()=>reflect.showModal();
+ const reflectSave=document.getElementById("reflection-save");
+ if(reflectSave)reflectSave.onclick=()=>{
+   const chosen=[...document.querySelectorAll("#reasons input:checked")].map(x=>x.value);
+   const note=document.getElementById("reflection-note").value.trim();
+   S.reflection={chosen,note};S.reflectionDone=true;save();reflect.close();showAdvice();
+ };
+ const field=document.getElementById("new");
+ if(S.news){fly(S.news=="ok");delete S.news;save()}
+ app.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{field.value=c.textContent;field.focus()});
+ add.onclick=()=>{const v=field.value.trim();if(!v){field.focus();return}S.tasks.push({...task("",v,+qty.value),custom:true,m:+mins.value});save();app.classList.add("still");plan();
+  const el=[...app.querySelectorAll(".task")].pop();el.scrollIntoView({block:"center",behavior:"smooth"});
+  el.animate([{opacity:0,transform:"translateX(-60px) scale(.9)",boxShadow:"0 0 0 4px #ffb238"},{opacity:1,transform:"none",boxShadow:"0 0 0 4px #ffb238",offset:.6},{boxShadow:"0 0 0 0 #ffb23800"}],{duration:1100,easing:"ease-out"})};
+ field.onkeydown=e=>{if(e.key=="Enter")add.onclick()};
+ let sure=false;reset.onclick=()=>{if(!sure){sure=true;reset.textContent="Confirmer : effacer ma progression";return}S={step:-2,mode:"standard",failCount:0,reflectionDone:false,a:[[],[],[]],tasks:null,day:""};save();draw()};
+ typePlanIntro();
+ if(!S.tutorialCompleted&&!S.tutorialDismissed&&!window.__elanTourOpened){window.__elanTourOpened=true;setTimeout(()=>startTutorial(false),650)}
+}
+const TOUR_STEPS=[
+ {selector:".badge",title:"Ta série 🔥",copy:"Tes jours réussis à la suite. Un repère motivant, jamais une note."},
+ {selector:".overview",title:"Ta progression 📈",copy:"La barre se remplit à chaque tâche validée. Tu vois tout de suite où tu en es."},
+ {selector:".task",title:"Tes tâches ✓",copy:"Appuie sur « Démarrer » : la tâche se valide seule à la fin. Sans minuteur, appuie sur « Valider ». « Modifier » corrige un oubli ; « Détails » donne un conseil rapide."},
+ {selector:".add",title:"À toi de choisir ✨",copy:"Ajoute une action, fixe son objectif du jour et valide. Ton plan doit te ressembler."},
+ {selector:"nav button",title:"Tout au même endroit ☰",copy:"Ouvre le menu pour retrouver tes tâches, tes conseils, tes statistiques et ce guide."},
+ {selector:"#help-launch",title:"Besoin d’un rappel ? 💡",copy:"Le bouton Aide relance ce mini-guide quand tu veux. Tu peux avancer à ton rythme."}
+];
+let tourIndex=0,tourTarget=null,tourResizeHandler=null;
+const tourCard=document.getElementById("tour-card");
+function clearTourHighlight(){document.querySelectorAll(".tour-highlight").forEach(e=>e.classList.remove("tour-highlight"));tourTarget=null}
+function positionTourCard(){
+ if(!tourCard||tourCard.hidden)return;
+ const cardW=tourCard.offsetWidth,cardH=tourCard.offsetHeight,pad=12;
+ let x,y,arrow="arrow-left",arrowPos=30;
+ if(!tourTarget){
+   x=Math.max(pad,(innerWidth-cardW)/2);y=Math.max(pad,(innerHeight-cardH)/2);
+ }else{
+   const r=tourTarget.getBoundingClientRect();
+   const spaceRight=innerWidth-r.right,spaceLeft=r.left;
+   if(spaceRight>=cardW+26){x=r.right+18;y=r.top+(r.height-cardH)/2;arrow="arrow-left";arrowPos=Math.max(18,Math.min(cardH-25,r.height/2));}
+   else if(spaceLeft>=cardW+26){x=r.left-cardW-18;y=r.top+(r.height-cardH)/2;arrow="arrow-right";arrowPos=Math.max(18,Math.min(cardH-25,r.height/2));}
+   else if(innerHeight-r.bottom>=cardH+25){x=Math.max(pad,Math.min(innerWidth-cardW-pad,r.left+(r.width-cardW)/2));y=r.bottom+18;arrow="arrow-top";arrowPos=Math.max(18,Math.min(cardW-25,r.left+r.width/2-x));}
+   else{x=Math.max(pad,Math.min(innerWidth-cardW-pad,r.left+(r.width-cardW)/2));y=Math.max(pad,r.top-cardH-18);arrow="arrow-bottom";arrowPos=Math.max(18,Math.min(cardW-25,r.left+r.width/2-x));}
+   y=Math.max(pad,Math.min(innerHeight-cardH-pad,y));
+ }
+ x=Math.max(pad,Math.min(innerWidth-cardW-pad,x));
+ tourCard.style.left=x+"px";tourCard.style.top=y+"px";
+ tourCard.classList.remove("arrow-left","arrow-right","arrow-top","arrow-bottom");
+ tourCard.classList.add(arrow);
+ tourCard.style.setProperty(arrow==="arrow-left"||arrow==="arrow-right"?"--arrow-y":"--arrow-x",arrowPos+"px");
+ requestAnimationFrame(()=>tourCard.classList.add("visible"));
+}
+function renderTour(){
+ const step=TOUR_STEPS[tourIndex];clearTourHighlight();
+ document.getElementById("tour-count").textContent=(tourIndex+1)+" / "+TOUR_STEPS.length;
+ document.getElementById("tour-progress-fill").style.width=((tourIndex+1)/TOUR_STEPS.length*100)+"%";
+ document.getElementById("tour-title").textContent=step.title;
+ document.getElementById("tour-copy").textContent=step.copy;
+ document.getElementById("tour-back").disabled=tourIndex===0;
+ document.getElementById("tour-next").textContent=tourIndex===TOUR_STEPS.length-1?"C’est parti ✓":"Continuer →";
+ document.getElementById("tour-progress-fill").setAttribute("aria-valuenow",tourIndex+1);
+ tourCard.hidden=false;tourCard.classList.remove("visible");
+ if(step.selector){tourTarget=document.querySelector(step.selector);if(tourTarget){tourTarget.classList.add("tour-highlight");tourTarget.scrollIntoView({behavior:"smooth",block:"center"});}}
+ setTimeout(positionTourCard,220);
+}
+function startTutorial(replay=false){
+ if(!S.tasks){if(replay)alert("Crée d’abord ton plan pour lancer le guide.");return}
+ window.__elanTourOpened=true;tourIndex=0;tourCard.hidden=false;renderTour();
+ if(tourResizeHandler){removeEventListener("resize",tourResizeHandler);removeEventListener("scroll",tourResizeHandler,true)}
+ tourResizeHandler=()=>positionTourCard();
+ addEventListener("resize",tourResizeHandler);addEventListener("scroll",tourResizeHandler,true);
+}
+function closeTourCard(){clearTourHighlight();tourCard.classList.remove("visible");tourCard.hidden=true;window.__elanTourOpened=false;if(tourResizeHandler){removeEventListener("resize",tourResizeHandler);removeEventListener("scroll",tourResizeHandler,true);tourResizeHandler=null}}
+function finishTutorial(){
+ const lastTarget=tourTarget;closeTourCard();
+ const ask=document.createElement("aside");ask.id="tour-card";ask.setAttribute("role","dialog");ask.setAttribute("aria-live","polite");
+ ask.innerHTML='<div class="tour-top"><span>VÉRIFICATION</span><span>Terminé</span></div><h2>Tout est clair ?</h2><p>As-tu compris à quoi servent les éléments de ton plan et comment les utiliser ?</p><div class="tour-actions"><button class="main" id="tour-yes">Oui, tout est clair</button><button id="tour-again">Non, refaire le tutoriel</button></div>';
+ document.body.append(ask);ask.style.left="12px";ask.style.top="12px";ask.style.visibility="hidden";ask.hidden=false;
+ const anchor=lastTarget||document.querySelector("#help-launch");tourTarget=anchor;
+ requestAnimationFrame(()=>{
+   const w=ask.offsetWidth,h=ask.offsetHeight,r=anchor?.getBoundingClientRect();
+   let x=Math.max(12,(innerWidth-w)/2),y=Math.max(12,(innerHeight-h)/2);
+   if(r){if(innerWidth-r.right>=w+24){x=r.right+16;y=Math.max(12,Math.min(innerHeight-h-12,r.top));ask.classList.add("arrow-left")}else if(r.left>=w+24){x=r.left-w-16;y=Math.max(12,Math.min(innerHeight-h-12,r.top));ask.classList.add("arrow-right")}else{ x=Math.max(12,Math.min(innerWidth-w-12,r.left+(r.width-w)/2));y=r.bottom+h+22<innerHeight?r.bottom+16:Math.max(12,r.top-h-16);ask.classList.add(r.bottom+h+22<innerHeight?"arrow-top":"arrow-bottom")}}
+   ask.style.left=Math.max(12,Math.min(innerWidth-w-12,x))+"px";ask.style.top=y+"px";ask.style.visibility="visible";ask.classList.add("visible");
+ });
+ ask.querySelector("#tour-yes").onclick=()=>{ask.remove();S.tutorialCompleted=true;S.tutorialDismissed=false;save();tourTarget=null};
+ ask.querySelector("#tour-again").onclick=()=>{ask.remove();tourTarget=null;S.tutorialCompleted=false;save();startTutorial(true)};
+}
+document.getElementById("tour-next").onclick=()=>{if(tourIndex<TOUR_STEPS.length-1){tourIndex++;renderTour()}else finishTutorial()};
+document.getElementById("tour-back").onclick=()=>{if(tourIndex>0){tourIndex--;renderTour()}};
+document.getElementById("tour-skip").onclick=()=>{closeTourCard();S.tutorialDismissed=true;save()};
+document.getElementById("tour-close").onclick=()=>{closeTourCard();S.tutorialDismissed=true;save()};
+function typePlanIntro(){const title=document.getElementById('intro-title'),copy=document.getElementById('intro-copy');if(!title||!copy)return;if(S.introTyped){title.textContent='Ton plan est prêt.';copy.textContent='Commence par une petite action. Tu peux adapter ton programme à tout moment.';return}const a='Ton plan est prêt.';const b='Commence par une petite action. Tu peux adapter ton programme à tout moment.';let i=0,j=0;title.textContent='';copy.textContent='';const timer=setInterval(()=>{if(i<a.length){title.textContent+=a[i++]}else if(j<b.length){copy.textContent+=b[j++]}else{clearInterval(timer);S.introTyped=true;save()}},34)}
+let calendarMonth=new Date();
+let calendarSelected=new Date().toISOString().slice(0,10);
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function showStats(){
+ const history=S.history||[];
+ const totalDone=(S.tasks||[]).reduce((n,x)=>n+x.c,0);
+ const days=history.length;
+ const successDays=history.filter(d=>d.success).length;
+ const currentDone=(S.tasks||[]).reduce((n,x)=>n+Math.min(x.t,x.max),0);
+ const currentTotal=(S.tasks||[]).reduce((n,x)=>n+x.max,0);
+ const rate=days?Math.round(successDays/days*100):0;
+ const last7=history.slice(-7);
+ const bars=Array.from({length:7-last7.length},()=>null).concat(last7);
+ const max=Math.max(1,...bars.map(d=>d?d.total:0));
+ const labels=["J-6","J-5","J-4","J-3","J-2","J-1","Dernier"];
+ const todayKey=new Date().toISOString().slice(0,10);
+ const todayRecord={date:todayKey,done:currentDone,total:currentTotal,success:currentTotal>0&&currentDone>=currentTotal,tasks:(S.tasks||[]).map(x=>({name:x.n,done:x.t,total:x.max}))};
+ const records=[...history.filter(d=>d.date!==todayKey),todayRecord];
+ const recordMap=new Map(records.map(d=>[d.date,d]));
+ const first=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),1);
+ const offset=(first.getDay()+6)%7;
+ const gridStart=new Date(first);gridStart.setDate(1-offset);
+ const monthName=calendarMonth.toLocaleDateString("fr-FR",{month:"long",year:"numeric"});
+ const selected=recordMap.get(calendarSelected);
+ const selectedDate=new Date(calendarSelected+"T12:00:00");
+ const detail=selected?`<div class="day-detail"><h3>${selectedDate.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</h3><p><b>${selected.done||0} / ${selected.total||0}</b> tâche(s) validée(s)${selected.success?" · Journée complète":""}</p>${selected.tasks?.length?selected.tasks.map(t=>`<div class="day-task"><span>${esc(t.name)}<small>${t.done>=t.total?"Objectif atteint":t.done>0?"En cours":"Non validée"}</small></span><span class="day-count">${t.done} / ${t.total}</span></div>`).join(""):`<p class="day-empty">Le détail tâche par tâche n’était pas encore enregistré pour cette ancienne journée. Le total reste disponible.</p>`}</div>`:`<div class="day-detail"><h3>${selectedDate.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</h3><p class="day-empty">Aucune activité enregistrée pour cette date.</p></div>`;
+ const weekdays=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+ const dayCells=Array.from({length:42},(_,i)=>{const d=new Date(gridStart);d.setDate(gridStart.getDate()+i);const key=dateKey(d),r=recordMap.get(key),outside=d.getMonth()!==calendarMonth.getMonth();return `<button class="calendar-day ${outside?"outside":""} ${key===todayKey?"today":""} ${key===calendarSelected?"selected":""} ${r?"has-data":""}" data-date="${key}" aria-label="${d.toLocaleDateString("fr-FR")}${r?", activité enregistrée":""}" aria-pressed="${key===calendarSelected}">${d.getDate()}</button>`}).join("");
+ app.innerHTML=`<p class="badge">▥ Ton tableau de bord</p><h1>Chaque pas compte.</h1>
+ <section class="stats-hero"><p>Progression aujourd’hui</p><strong>${currentTotal?Math.round(currentDone/currentTotal*100):0}%</strong><p>${currentDone} tâche(s) validée(s) sur ${currentTotal||0}. Continue à ton rythme.</p><div class="bar" style="background:#ffffff55"><i style="width:${currentTotal?currentDone/currentTotal*100:0}%;background:#fff"></i></div></section>
+ <div class="stats-grid">
+ <div class="stat-tile"><span>Réussites cumulées</span><strong>${totalDone}</strong></div>
+ <div class="stat-tile"><span>Série actuelle</span><strong>${S.streak||0} <small>jour(s)</small></strong></div>
+ <div class="stat-tile"><span>Journées suivies</span><strong>${days}</strong></div>
+ <div class="stat-tile"><span>Journées complètes</span><strong>${rate}%</strong></div>
+ </div>
+ <section class="calendar-card"><div class="calendar-head"><h3>${monthName}</h3><div class="calendar-nav"><button id="cal-prev" aria-label="Mois précédent">‹</button><button id="cal-next" aria-label="Mois suivant">›</button></div></div>
+ <div class="calendar-grid">${weekdays.map(x=>`<div class="calendar-weekday">${x}</div>`).join("")}${dayCells}</div>
+ <div class="calendar-legend"><span><i class="calendar-dot"></i> Journée avec activité</span><span>Contour : aujourd’hui</span></div></section>
+ ${detail}
+ <section class="section-card"><h3>Ton rythme récent</h3><p>Nombre de tâches validées par journée enregistrée (les 7 dernières).</p><div class="week-chart">${bars.map((d,i)=>`<div class="week-col"><div class="week-track"><div class="week-fill" style="height:${d?Math.max(5,d.done/max*100):0}%"></div></div><small>${labels[i]}</small></div>`).join("")}</div><p class="stats-note">${days?"Les journées sont enregistrées au changement de journée.":"Tes premières statistiques apparaîtront après la première journée suivie."}</p></section>
+ <section class="section-card"><h3>Une progression durable</h3><p>Les statistiques servent à repérer les tendances, pas à te juger. Une journée incomplète est une information utile pour adapter ton plan.</p></section>
+ <button class="main" id="stats-back">Retour à mes tâches</button>`;
+ document.getElementById("cal-prev").onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);showStats()};
+ document.getElementById("cal-next").onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);showStats()};
+ app.querySelectorAll(".calendar-day").forEach(b=>b.onclick=()=>{calendarSelected=b.dataset.date;showStats()});
+ document.getElementById("stats-back").onclick=()=>{draw();scrollTo(0,0)};
+}
+function showAdvice(){
+ const reasons=S.reflection?.chosen||[];
+ const note=S.reflection?.note||"";
+ let title="Choisis une seule petite action.";
+ let body="Commence par 5 minutes. Prépare ce qu’il te faut, éloigne les distractions et décide précisément quand tu commences.";
+ if(reasons.some(x=>x.includes("Trop de tâches"))){title="Ton plan est peut-être trop chargé.";body="Réduis-le à 1 priorité importante et 1 ou 2 petites tâches. Un plan faisable vaut mieux qu’une liste parfaite jamais commencée."}
+ else if(reasons.some(x=>x.includes("énergie"))){title="Protège ton énergie.";body="Place la tâche importante au moment où tu te sens le plus disponible. Prévois une pause et donne la priorité au sommeil et aux besoins essentiels."}
+ else if(reasons.some(x=>x.includes("Distractions"))){title="Rends le démarrage plus facile.";body="Mets ton téléphone hors de portée pendant un court créneau, ferme les onglets inutiles et garde uniquement le matériel nécessaire."}
+ else if(reasons.some(x=>x.includes("commencer"))){title="Transforme le départ en mini-étape.";body="N’écris pas « réviser ». Écris « ouvrir le cahier et lire le premier paragraphe ». Commence par cette action seulement."}
+ else if(reasons.some(x=>x.includes("Stress"))){title="Tu as le droit de traverser une période difficile.";body="Un événement personnel peut prendre beaucoup de place. Allège le programme, parle à une personne de confiance si tu en as besoin, puis reprends à ton rythme."}
+ else if(reasons.some(x=>x.includes("motivation"))){title="N’attends pas forcément d’avoir envie.";body="Choisis un engagement minuscule de 5 minutes. Après, tu peux décider de continuer ou de faire une pause. Le but est de créer un point de départ."}
+ if(S.mode==="firm")body+=" Mode défi cadré : choisis maintenant l’heure exacte de départ et tiens cet engagement réaliste. Pas d’insultes, pas de punition : de la clarté et de la constance.";
+ if(note)body+=" Tu as aussi indiqué : « "+note.replace(/[<>]/g,"")+" ». Prends cet élément en compte pour ajuster ton plan, plutôt que de te juger.";
+ app.innerHTML=`<p class="badge">✦ Conseils Élan · ${S.mode==="firm"?"Défi cadré":"Standard"}</p><h1>${title}</h1><section class="advice-panel"><p>${body}</p></section><section class="section-card"><h3>La méthode des 3 étapes</h3><ol><li>Choisis une tâche précise et courte.</li><li>Prépare ton espace et enlève une distraction.</li><li>Commence 5 minutes, puis réévalue ton énergie.</li></ol></section><section class="section-card"><h3>Après un événement personnel difficile</h3><p>Une rupture, une déception ou un changement peut te bouleverser. Tu peux décider de prendre soin de toi et de construire de nouvelles habitudes, mais tu n’as rien à prouver à qui que ce soit. Avance pour ton propre bien-être, à un rythme réaliste.</p></section><p>Si tu traverses une situation personnelle lourde, demander du soutien à une personne de confiance est aussi une vraie action.</p><button class="main" id="advice-back">Retour à mes tâches</button>`;
+ document.getElementById("advice-back").onclick=()=>{draw();scrollTo(0,0)};
+}
+function party(px,py){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ for(let k=0;k<18;k++){const e=document.createElement("span");e.className="bit";e.style.background=["#ffb238","#5b43d6","#13a89e","#ff6b57"][k%4];e.style.left=px+"px";e.style.top=py+"px";document.body.append(e);
+  const a=k/18*6.28,r=70+Math.random()*90;
+  e.animate([{transform:"translate(-50%,-50%)",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r+60}px) rotate(${r*3}deg)`,opacity:0}],{duration:900,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>e.remove()}
+}
+function fly(ok){
+ document.querySelector(".flight")?.remove();
+ const f=document.createElement("div");f.className="flight";f.setAttribute("role","status");
+ f.innerHTML=`<div class="paper ${ok?"win":"lose"}">${ok?"Réussi ! Bravo":"Tu as échoué"}</div><i></i><svg viewBox="0 0 100 60" width="90" aria-hidden="true"><path d="M8 30Q10 22 30 23H78Q96 27 96 32Q92 40 70 39H30Q14 38 8 30Z" fill="#e9ecf7" stroke="#51459a" stroke-width="2"/><path d="M10 27L6 8H16L28 25ZM42 32L32 56H44L64 33Z" fill="#ff6b57"/><path d="M72 27h6M62 27h5M52 27h5" stroke="#51459a" stroke-width="4"/></svg>`;
+ document.body.append(f);
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches){f.style.left="10px";setTimeout(()=>f.remove(),4000);return}
+ f.animate([{transform:"translate(-100%,0)",opacity:1},{transform:"translate(calc(50vw - 50%),-20px)",opacity:1,offset:.45},{transform:"translate(calc(50vw - 40%),5px)",opacity:1,offset:.6},{transform:"translate(100vw,-60px) scale(.6)",opacity:0}],{duration:6000,easing:"linear",fill:"forwards"}).onfinish=()=>f.remove();
+}
+const DAY=864e5;
+const left=()=>{const s=Math.max(0,Math.ceil((S.start+DAY-Date.now())/1000));return [s/3600,s/60%60,s%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":")};
+setInterval(()=>{const c=document.getElementById("clock");if(!c)return;if(Date.now()-S.start>=DAY)plan();else c.textContent=left()},1000);
+const draw=()=>{document.body.classList.remove("storm");app.classList.remove("still");if(S.tasks)plan();else if(S.step===-2)modeScreen();else quiz()};
+(()=>{let x0=null,y0=0,dx=0,drag=false;
+ menu.addEventListener("pointerdown",e=>{x0=e.clientX;y0=e.clientY;dx=0;drag=false});
+ menu.addEventListener("pointermove",e=>{if(x0===null)return;dx=e.clientX-x0;
+  if(!drag&&dx>10&&dx>Math.abs(e.clientY-y0)){drag=true;menu.setPointerCapture(e.pointerId)}
+  if(drag)menu.style.transform=`translateX(${Math.max(0,dx)}px)`});
+ const end=e=>{if(x0===null)return;x0=null;if(!drag)return;
+  const out=e.type==="pointerup"&&dx>70,from=menu.style.transform;menu.style.transform="";
+  const a=menu.animate([{transform:from},{transform:out?"translateX(100%)":"translateX(0)"}],{duration:200,easing:"ease-out",fill:out?"forwards":"none"});
+  if(out)a.onfinish=()=>{menu.close();a.cancel()}};
+ menu.addEventListener("pointerup",end);menu.addEventListener("pointercancel",end);
+ menu.addEventListener("click",e=>{if(drag){drag=false;e.preventDefault();e.stopPropagation();return}
+  const r=menu.getBoundingClientRect();
+  if(e.target===menu&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))menu.close()},true);
+})();
+const CHEER=["Un petit effort, tu peux le faire.","Commence maintenant, l’élan suivra.","Tu es plus proche que tu ne le penses.","Une tâche de plus, une victoire de plus."];
+let lastNudge=0,turn=0,quiet=0,hide;
+function nudge(){
+ if(S.noRemind||Date.now()<quiet||document.hidden||!S.tasks||!app.querySelector(".task")||!tourCard.hidden||document.getElementById("tour-card")?.hidden===false||document.querySelector("dialog[open]")||S.tasks.some(x=>x.end))return;
+ const todo=S.tasks.map((x,k)=>[x,k]).filter(([x])=>x.t<x.max&&(x.n!=="Te coucher à l’heure"||new Date().getHours()>=20));
+ if(!todo.length)return;
+ const [x,k]=todo[turn%todo.length];lastNudge=Date.now();
+ document.getElementById("nudge")?.remove();clearTimeout(hide);
+ const n=document.createElement("aside");n.id="nudge";n.setAttribute("role","status");
+ n.innerHTML='<b></b><p></p><button class="main">J’y vais</button><button>Plus tard</button><i></i>';
+ n.querySelector("b").textContent="Il te reste : "+x.n;n.querySelector("p").textContent=CHEER[turn++%CHEER.length];
+ const [go,later]=n.querySelectorAll("button");
+ go.onclick=()=>{n.remove();const el=app.querySelectorAll(".task")[k];if(el){el.scrollIntoView({block:"center",behavior:"smooth"});el.animate([{boxShadow:"0 0 0 5px #ffb238"},{boxShadow:"0 0 0 0 #ffb23800"}],{duration:1600})}};
+ later.onclick=()=>{quiet=Date.now()+36e5;n.remove()};
+ document.body.append(n);hide=setTimeout(()=>n.remove(),12000);
+}
+const remLabel=()=>document.getElementById("rem-t").textContent="Rappels : "+(S.noRemind?"désactivés":"activés");
+document.getElementById("rem").onclick=()=>{S.noRemind=!S.noRemind;if(S.noRemind)document.getElementById("nudge")?.remove();save();remLabel()};
+remLabel();
+setTimeout(nudge,20000);
+setInterval(()=>{if(Date.now()-lastNudge>=18e5)nudge()},60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastNudge>=6e5)nudge()});
+draw();
+</script>
+</body>
+</html>
