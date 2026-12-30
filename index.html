@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Elan: Daily Steps</title>
+<meta name="description" content="Build discipline one day at a time with daily tasks, timers and streaks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yasyna11.github.io/Elan/">
+<meta property="og:title" content="Elan: Daily Steps">
+<meta property="og:description" content="Build discipline one day at a time with daily tasks, timers and streaks.">
+<meta property="og:image" content="https://yasyna11.github.io/Elan/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="preview.png">
 <meta name="claude:search" content="Un suivi d’habitudes en français. On répond à quelques questions, on reçoit un plan de tâches quotidiennes et chaque tâche validée fait avancer un défi de 30 qui débloque une récompense.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
 <style>
@@ -288,6 +298,17 @@ main{padding-bottom:6rem}
 #nudge i{display:block;height:3px;margin-top:.6rem;background:var(--sun);border-radius:9px;transform-origin:left;animation:drain 12s linear forwards}
 @keyframes drop-in{from{opacity:0;transform:translateY(-120%)}}
 @keyframes drain{to{transform:scaleX(0)}}
+#news{width:min(24rem,calc(100vw - 2rem));max-width:24rem;text-align:left;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:26px;box-shadow:0 30px 80px #0006}
+#news[open]{animation:news-in .5s cubic-bezier(.2,1.3,.4,1)}
+#news::backdrop{background:#100b2688;backdrop-filter:blur(7px)}
+@keyframes news-in{from{opacity:0;transform:translateY(40px) scale(.9)}}
+#news header{padding:1.3rem;background:linear-gradient(120deg,#5b43d6,#13a89e);color:#fff}
+#news header h2{margin:0}#news header small{opacity:.85}
+#news ul{list-style:none;margin:0;padding:.5rem 1.3rem}
+#news li{padding:.7rem 0;border-bottom:1px solid var(--line);animation:news-row .5s both;animation-delay:calc(var(--i)*.12s + .25s)}
+#news li:last-child{border:0}#news li b{display:block}#news li span{color:var(--soft);font-size:.9rem}
+@keyframes news-row{from{opacity:0;transform:translateX(24px)}}
+#news .main{display:block;width:calc(100% - 2.6rem);margin:.3rem 1.3rem 1.3rem}
 </style>
 </head>
 <body>
@@ -299,6 +320,7 @@ main{padding-bottom:6rem}
 <button class="item" onclick="menu.close();showStats();scrollTo(0,0)"><span class="ico">▥</span><span><b>Statistiques</b><small>Voir tes progrès et ta régularité</small></span></button>
 <button class="item" onclick="menu.close();startTutorial(true);scrollTo(0,0)"><span class="ico">ⓘ</span><span><b>Aide &amp; guide interactif</b><small>Comprendre chaque élément de ton plan</small></span></button>
 <details><summary class="item"><span><b>À propos</b><small>Comment ça marche</small></span></summary><p>Un petit pas chaque jour. Valide tes tâches, suis ta progression et atteins 30 pour débloquer une récompense. Une erreur ? Corrige ton compteur avec « Modifier ».</p></details>
+<button class="item" onclick="menu.close();showNews()"><span><b>Nouveautés</b><small>Voir les dernières mises à jour</small></span></button>
 <button class="item" id="rem"><span><b id="rem-t"></b><small>Encouragements pour les tâches restantes</small></span></button>
 <button class="item" onclick="menu.close()"><span><b>Fermer</b></span></button></dialog>
 <dialog id="ed"><h2>Modifier le compteur</h2><p id="en"></p><input id="ev" type="number" min="0" max="9999" aria-label="Compteur"><br><button class="main" id="es">Enregistrer</button><button id="ez">Remettre à 0</button><button onclick="ed.close()">Annuler</button></dialog>
@@ -327,6 +349,7 @@ main{padding-bottom:6rem}
 </dialog>
 
 <dialog id="dur"><h2>Durée de la tâche</h2><p id="dn"></p><div class="presets"><button onclick="dv.value=5">5 min</button><button onclick="dv.value=15">15 min</button><button onclick="dv.value=30">30 min</button><button onclick="dv.value=45">45 min</button><button onclick="dv.value=60">60 min</button></div><p><input id="dv" type="number" min="1" max="600" aria-label="Minutes"> min</p><button class="main" id="ds">Enregistrer</button><button id="d0">Sans minuteur</button><button onclick="dur.close()">Annuler</button></dialog>
+<dialog id="news" aria-labelledby="news-t"><header><h2 id="news-t">Quoi de neuf ?</h2><small id="news-v"></small></header><ul id="news-l"></ul><button class="main" onclick="news.close()">C’est compris</button></dialog>
 <dialog id="win"><h2 id="wt"></h2><p id="wp"></p><button class="main" onclick="win.close()">Je continue</button></dialog>
 <aside id="tour-card" role="dialog" aria-live="polite" aria-labelledby="tour-title" hidden><div class="tour-top"><span>GUIDE EXPRESS</span><span id="tour-count">1 / 6</span><button class="tour-close" id="tour-close" aria-label="Fermer le guide">×</button></div><div class="tour-progress"><i id="tour-progress-fill" style="width:16.6%"></i></div><h2 id="tour-title">Bienvenue sur Élan</h2><p id="tour-copy"></p><div class="tour-actions"><button id="tour-back">Retour</button><button class="main" id="tour-next">Suivant</button></div><button class="tour-skip" id="tour-skip">Passer le guide</button></aside>
 <button id="help-launch" onclick="startTutorial(true)" aria-label="Ouvrir le guide d’aide">ⓘ Aide</button>
@@ -684,6 +707,27 @@ remLabel();
 setTimeout(nudge,20000);
 setInterval(()=>{if(Date.now()-lastNudge>=18e5)nudge()},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastNudge>=6e5)nudge()});
+// À CHAQUE MISE À JOUR : ajoute un bloc EN HAUT de cette liste avec un nouveau numéro v.
+const NEWS=[
+ {v:"1.2",date:"30 décembre 2026",items:[
+  ["Plus beau à partager","Le lien du site affiche maintenant une image et une description."]]},
+ {v:"1.1",date:"30 décembre 2026",items:[
+  ["Cercles corrigés","Chaque tâche affiche maintenant un cercle par fois prévue dans la journée."],
+  ["Fenêtre des nouveautés","Après une mise à jour, tu vois ici ce qui a changé."]]}
+];
+function showNews(){
+ const n=NEWS[0];document.getElementById("news-v").textContent="Version "+n.v+" · "+n.date;
+ document.getElementById("news-l").innerHTML=n.items.map(([t,d],i)=>`<li style="--i:${i}"><b>${t}</b><span>${d}</span></li>`).join("");
+ document.getElementById("news").showModal();
+ try{localStorage.setItem("elan_seen",n.v)}catch(e){}
+}
+function autoNews(){
+ let seen;try{seen=localStorage.getItem("elan_seen")}catch(e){return}
+ if(seen===NEWS[0].v)return;
+ if(!tourCard.hidden||document.querySelector("dialog[open]")){setTimeout(autoNews,4000);return}
+ showNews();
+}
+if(S.tasks)setTimeout(autoNews,400);else try{localStorage.setItem("elan_seen",NEWS[0].v)}catch(e){}
 draw();
 </script>
 </body>
