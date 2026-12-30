@@ -22,6 +22,7 @@
 :root[data-theme=dark]{--bg:#15102e;--card:#221b45;--ink:#f3f0ff;--soft:#b3abd6;--line:#382f66;--go:#9b87ff;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+.site-version{display:block;text-align:center;padding:0 1rem 1.25rem;color:var(--soft);font-size:.72rem;letter-spacing:.04em;opacity:.75}
 main{max-width:34rem;margin:auto;padding:1.5rem 1rem 4rem}
 h1{font-size:2.3rem;line-height:1.05;font-weight:800;margin:.5rem 0 1rem}
 p{color:var(--soft)}
@@ -309,11 +310,61 @@ main{padding-bottom:6rem}
 #news li:last-child{border:0}#news li b{display:block}#news li span{color:var(--soft);font-size:.9rem}
 @keyframes news-row{from{opacity:0;transform:translateX(24px)}}
 #news .main{display:block;width:calc(100% - 2.6rem);margin:.3rem 1.3rem 1.3rem}
+
+
+/* Polished task rename dialog */
+#rename-ed.rename-dialog{width:min(26rem,calc(100vw - 2rem));max-width:26rem;padding:1.35rem;border:1px solid var(--line);border-radius:26px;background:var(--card);color:var(--ink);text-align:left;box-shadow:0 28px 90px #17132d45}
+#rename-ed[open]{animation:rename-pop .32s cubic-bezier(.2,.9,.25,1.15)}
+#rename-ed::backdrop{background:#17132d75;backdrop-filter:blur(6px)}
+@keyframes rename-pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.rename-head{display:flex;align-items:center;gap:.8rem}
+.rename-symbol{display:grid;place-items:center;width:2.8rem;height:2.8rem;flex:0 0 2.8rem;border-radius:16px;background:color-mix(in srgb,var(--go) 13%,var(--card));color:var(--go);font-size:1.35rem}
+.rename-head h2{margin:0;font-size:1.25rem;letter-spacing:-.025em}
+.rename-head p{margin:.12rem 0 0;font-size:.82rem}
+.rename-close{margin-left:auto!important;padding:.25rem .55rem!important;border:0!important;background:transparent!important;color:var(--soft);font-size:1.5rem}
+.rename-label{display:block;margin:1.25rem 0 .45rem;font-size:.8rem;font-weight:750}
+#rename-input{width:100%;padding:.85rem 1rem;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+#rename-input:focus{border-color:var(--go);box-shadow:0 0 0 4px color-mix(in srgb,var(--go) 13%,transparent)}
+.rename-meta{display:flex;justify-content:space-between;gap:.5rem;margin:.4rem .15rem 0;color:var(--soft);font-size:.72rem}
+.rename-error{min-height:1.2rem;margin:.35rem .1rem 0;color:#d04b58;font-size:.78rem}
+.rename-actions{display:flex;justify-content:flex-end;gap:.55rem;margin-top:.9rem}
+.rename-actions button{min-height:2.8rem;padding:.65rem 1rem;border-radius:12px}
+.rename-actions .main{min-width:7.5rem;color:white}
+@media(prefers-reduced-motion:reduce){#rename-ed[open]{animation:none}#rename-input{transition:none}}
+
+/* Custom frequency editor */
+#frequency-ed.frequency-dialog{width:min(25rem,calc(100vw - 2rem));max-width:25rem;padding:1.4rem;border:1px solid var(--line);border-radius:26px;background:var(--card,var(--bg));color:var(--ink);box-shadow:0 28px 90px #17132d35}
+#frequency-ed[open]{animation:frequency-pop .32s cubic-bezier(.2,.9,.25,1.15)}
+#frequency-ed::backdrop{background:#17132d70;backdrop-filter:blur(5px)}
+@keyframes frequency-pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.frequency-head{display:flex;align-items:center;justify-content:space-between}
+.frequency-symbol{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:13px;background:color-mix(in srgb,var(--accent,#6655d9) 13%,transparent);color:var(--accent,#6655d9);font-size:1.35rem}
+.frequency-close{border:0!important;background:transparent!important;font-size:1.5rem;line-height:1;color:var(--soft);padding:.35rem .6rem}
+.frequency-eyebrow{margin:1rem 0 .25rem;color:var(--accent,#6655d9);font-size:.7rem;font-weight:800;letter-spacing:.12em}
+#frequency-ed h2{margin:.2rem 0;font-size:1.55rem;letter-spacing:-.035em}
+.frequency-task-name{margin:.25rem 0 1.2rem;color:var(--soft);font-weight:600}
+.frequency-picker{display:grid;grid-template-columns:3.2rem 1fr 3.2rem;align-items:center;gap:.65rem;padding:1rem .6rem;border:1px solid var(--line);border-radius:19px;background:color-mix(in srgb,var(--accent,#6655d9) 5%,transparent)}
+.frequency-step{height:3rem;border:1px solid var(--line)!important;border-radius:14px!important;background:var(--card,var(--bg))!important;color:var(--ink)!important;font-size:1.5rem;font-weight:600;box-shadow:0 2px 7px #0000000c}
+.frequency-step:active{transform:scale(.93)}
+.frequency-number{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.1rem}
+#frequency-output{font-size:2.6rem;line-height:1.05;font-weight:800;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.frequency-number span{font-size:.8rem;color:var(--soft)}
+.frequency-range{width:100%;margin:1.25rem 0 .35rem;accent-color:var(--accent,#6655d9);cursor:pointer}
+.frequency-range-labels{display:flex;justify-content:space-between;color:var(--soft);font-size:.72rem}
+.frequency-custom-label{display:block;margin:1.2rem 0 .4rem;font-size:.8rem;font-weight:650}
+.frequency-custom{width:100%;box-sizing:border-box;padding:.75rem .85rem;border:1px solid var(--line);border-radius:12px;background:var(--card,var(--bg));color:var(--ink);font:inherit}
+.frequency-hint{margin:.75rem 0 1.2rem;color:var(--soft);font-size:.78rem}
+.frequency-actions{display:flex;gap:.65rem;justify-content:flex-end}
+.frequency-actions button{min-height:2.8rem;border-radius:12px!important;padding:.65rem 1rem}
+.frequency-actions #frequency-save{flex:1}
+@media(prefers-reduced-motion:reduce){#frequency-ed[open]{animation:none}.frequency-step{transition:none}}
+
 </style>
 </head>
 <body>
 <nav><button onclick="document.getElementById('mode-label').textContent='Ton mode : '+(S.mode==='firm'?'défi cadré':'standard');menu.showModal()">☰ Menu</button></nav>
 <main id="app"></main>
+<footer class="site-version" aria-label="Version du site">Élan · Version 1.9</footer>
 <dialog id="menu"><h2>Élan</h2><p id="mode-label">Ton mode : standard</p>
 <button class="item" onclick="menu.close();draw();scrollTo(0,0)"><span class="ico">✓</span><span><b>Mes tâches</b><small>Reprendre ma journée</small></span></button>
 <button class="item" onclick="menu.close();showAdvice();scrollTo(0,0)"><span class="ico">✦</span><span><b>Conseils &amp; motivation</b><small>Un coup de pouce adapté à ta journée</small></span></button>
@@ -323,6 +374,26 @@ main{padding-bottom:6rem}
 <button class="item" onclick="menu.close();showNews()"><span><b>Nouveautés</b><small>Voir les dernières mises à jour</small></span></button>
 <button class="item" id="rem"><span><b id="rem-t"></b><small>Encouragements pour les tâches restantes</small></span></button>
 <button class="item" onclick="menu.close()"><span><b>Fermer</b></span></button></dialog>
+<dialog id="frequency-ed" class="frequency-dialog">
+ <div class="frequency-head"><span class="frequency-symbol">↻</span><button class="frequency-close" type="button" aria-label="Fermer" onclick="document.getElementById('frequency-ed').close()">×</button></div>
+ <p class="frequency-eyebrow">OBJECTIF QUOTIDIEN</p><h2>À quelle fréquence ?</h2>
+ <p id="frequency-task-name" class="frequency-task-name"></p>
+ <div class="frequency-picker"><button type="button" id="frequency-minus" class="frequency-step" aria-label="Diminuer">−</button><div class="frequency-number"><output id="frequency-output" for="frequency-value">1</output><span>fois par jour</span></div><button type="button" id="frequency-plus" class="frequency-step" aria-label="Augmenter">+</button></div>
+ <input id="frequency-value" class="frequency-range" type="range" min="1" max="20" value="1" aria-label="Nombre de fois par jour">
+ <div class="frequency-range-labels"><span>1 fois</span><span>20 fois</span></div>
+ <label class="frequency-custom-label" for="frequency-custom">Ou saisir un nombre précis</label>
+ <input id="frequency-custom" class="frequency-custom" type="number" min="1" max="99" value="1" inputmode="numeric">
+ <p class="frequency-hint">Tu pourras modifier cet objectif à tout moment.</p>
+ <div class="frequency-actions"><button type="button" id="frequency-cancel">Annuler</button><button type="button" class="main" id="frequency-save">Enregistrer l’objectif</button></div>
+</dialog>
+<dialog id="rename-ed" class="rename-dialog" aria-labelledby="rename-title">
+ <div class="rename-head"><span class="rename-symbol" aria-hidden="true">✎</span><div><h2 id="rename-title">Renommer la tâche</h2><p>Donne un nom clair à ton objectif.</p></div><button class="rename-close" type="button" aria-label="Fermer" onclick="document.getElementById('rename-ed').close()">×</button></div>
+ <label class="rename-label" for="rename-input">Nouveau nom</label>
+ <input id="rename-input" type="text" maxlength="60" autocomplete="off" placeholder="Ex. Lire 10 pages">
+ <div class="rename-meta"><span>60 caractères maximum</span><span id="rename-count">0 / 60</span></div>
+ <p id="rename-error" class="rename-error" role="status" aria-live="polite"></p>
+ <div class="rename-actions"><button type="button" id="rename-cancel">Annuler</button><button type="button" class="main" id="rename-save">Enregistrer</button></div>
+</dialog>
 <dialog id="ed"><h2>Modifier le compteur</h2><p id="en"></p><input id="ev" type="number" min="0" max="9999" aria-label="Compteur"><br><button class="main" id="es">Enregistrer</button><button id="ez">Remettre à 0</button><button onclick="ed.close()">Annuler</button></dialog>
 <dialog id="bulk-ed" class="bulk-dialog">
   <div class="bulk-head"><span class="bulk-icon" aria-hidden="true">↺</span><div><h2>Réinitialiser des tâches</h2><p>Sélectionne les tâches, puis valide ici pour remettre leurs compteurs à zéro.</p></div></div>
@@ -380,6 +451,7 @@ function build(){
  const [g,t,m]=S.a;
  S.tasks=g.map(k=>task(G[k][0],G[k][1]+(k<2||k==3?" ("+Q[1][2][t[0]]+" au total)":""),1)).concat(BASE.map(b=>task(...b)));
  S.moment=Q[2][2][m[0]].toLowerCase();
+ setTimeout(autoNews,500);
 }
 function prep(x){if(x.m!==undefined)return;const a=x.n.match(/(\d+) minutes/);x.m=a?+a[1]:/1 heure/.test(x.n)?60:0;x.n=x.n.replace(/ \([^)]*au total\)/,"")}
 const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000)),h=Math.floor(t/3600);return (h?h+":":"")+String(Math.floor(t/60)%60).padStart(2,"0")+":"+String(t%60).padStart(2,"0")};
@@ -456,12 +528,31 @@ function plan(){
   <div class="bulk-tool-hint"><span class="bulk-hint-dot" aria-hidden="true">↘</span><span>Pour corriger plusieurs compteurs, utilise ce raccourci.</span></div>
   <button type="button" class="bulk-tool" id="open-bulk-reset" title="Réinitialiser une ou plusieurs tâches" aria-label="Ouvrir la réinitialisation des tâches"><span class="bulk-tool-symbol" aria-hidden="true">↺</span><span>Gérer les compteurs</span></button>
 </div><p>Garde tes objectifs pour ton meilleur moment : ${S.moment}.</p>`+
- S.tasks.map((x,k)=>{const lim=(Math.floor(x.c/30)+1)*30;return `<div class="task"><div><div class="task-head">${esc(x.n)} <details><summary class="detail-link" title="Afficher les conseils et les limites">ⓘ Détails &amp; limites</summary><p>${esc(tipFor(x.n))}</p></details></div><small>${x.c}/${lim} · aujourd’hui ${x.t}/${x.max} ${fixed(x)?`<span class="lock">Essentiel · verrouillé</span>`:`<button class="edit" data-k="${k}" aria-label="Modifier le compteur">Modifier</button>`}${own(x)?` <button class="edit-del del" data-k="${k}">Supprimer</button>`:""}</small></div>
+ S.tasks.map((x,k)=>{const lim=(Math.floor(x.c/30)+1)*30;return `<div class="task"><div><div class="task-head">${esc(x.n)} <details><summary class="detail-link" title="Afficher les conseils et les limites">ⓘ Détails &amp; limites</summary><p>${esc(tipFor(x.n))}</p></details></div><small>${x.c}/${lim} · aujourd’hui ${x.t}/${x.max} <button class="edit frequency-edit" data-frequency="${k}" title="Modifier le nombre de fois par jour" aria-label="Modifier la fréquence de ${esc(x.n)}">⚙️</button> ${fixed(x)?`<span class="lock">Essentiel · verrouillé</span>`:`<button class="edit" data-k="${k}" aria-label="Modifier le compteur">Modifier</button>`}${x.custom?` <button class="edit rename-task" data-k="${k}" type="button" aria-label="Renommer ${esc(x.n)}">Renommer</button>`:""}${own(x)?` <button class="edit-del del" data-k="${k}">Supprimer</button>`:""}</small></div>
  <div class="ctrl">${ctrl(x,k)}</div>${timer(x,k)}${reps(x)}<div class="bar"><i style="width:${(x.c%30)/30*100}%"></i></div></div>`}).join("")+
  `${S.failCount>=2&&!S.reflectionDone?`<section class="advice-panel"><h3>On cherche ce qui bloque ?</h3><p>Deux journées difficiles ou plus : prends une minute pour identifier ce qui rend le plan compliqué.</p><button class="main" id="open-reflect">Faire le point</button></section>`:""}<section class="add"><h3>Nouvelle tâche</h3><input id="new" maxlength="60" placeholder="Que veux-tu accomplir ?" aria-label="Nouvelle tâche">
  <div class="row">${["Lire 10 pages","Faire du sport","Méditer 5 minutes"].map(t=>`<button class="chip">${t}</button>`).join("")}</div>
  <div class="row"><select id="qty" aria-label="Fois par jour">${[1,2,3,4,6,8].map(n=>`<option value="${n}">${n} fois par jour</option>`).join("")}</select><select id="mins" aria-label="Durée">${[0,5,15,30,45,60].map(n=>`<option value="${n}">${n?n+" min":"Sans minuteur"}</option>`).join("")}</select><button class="main" id="add">Ajouter la tâche</button></div></section><button id="reset">Refaire le questionnaire</button>`;
- app.querySelectorAll(".edit").forEach(b=>b.onclick=()=>{const x=S.tasks[b.dataset.k],put=(v,z)=>{x.c=v;if(z)x.t=0;save();ed.close();app.classList.add("still");plan()};
+ app.querySelectorAll(".frequency-edit").forEach(b=>b.onclick=()=>{
+  const x=S.tasks[+b.dataset.frequency],dialog=document.getElementById("frequency-ed");
+  const slider=document.getElementById("frequency-value"),custom=document.getElementById("frequency-custom"),output=document.getElementById("frequency-output");
+  const setFrequency=value=>{
+   const next=Math.min(99,Math.max(1,Math.floor(Number(value)||1)));
+   slider.value=Math.min(20,next);custom.value=next;output.textContent=next;
+  };
+  document.getElementById("frequency-task-name").textContent=x.n;setFrequency(x.max);
+  slider.oninput=()=>setFrequency(slider.value);
+  custom.oninput=()=>{if(custom.value!=="")setFrequency(custom.value)};
+  document.getElementById("frequency-minus").onclick=()=>setFrequency((+custom.value||1)-1);
+  document.getElementById("frequency-plus").onclick=()=>setFrequency((+custom.value||1)+1);
+  document.getElementById("frequency-cancel").onclick=()=>dialog.close();
+  document.getElementById("frequency-save").onclick=()=>{
+   x.max=Math.min(99,Math.max(1,Math.floor(Number(custom.value)||1)));
+   save();dialog.close();app.classList.add("still");plan();
+  };
+  dialog.showModal();
+ });
+ app.querySelectorAll(".edit:not(.frequency-edit)").forEach(b=>b.onclick=()=>{const x=S.tasks[b.dataset.k],put=(v,z)=>{x.c=v;if(z)x.t=0;save();ed.close();app.classList.add("still");plan()};
   en.textContent=x.n;ev.value=x.c;es.onclick=()=>put(Math.min(9999,Math.max(0,Math.floor(+ev.value)||0)));ez.onclick=()=>put(0,true);ed.showModal()});
  const bulkDialog=document.getElementById("bulk-ed"),bulkList=document.getElementById("bulk-list");
  const bulkCount=document.getElementById("bulk-count"),bulkConfirm=document.getElementById("bulk-confirm");
@@ -494,6 +585,31 @@ function plan(){
   if(a=="stop")x.end=x.rest=null;
   if(a=="dur"){dn.textContent=x.n;dv.value=x.m||30;const set=m=>{x.m=m;dur.close();redraw()};ds.onclick=()=>set(Math.min(600,Math.max(1,Math.round(+dv.value)||30)));d0.onclick=()=>set(0);dur.showModal();return}
   redraw()});
+ let renameIndex=-1;
+ const renameDialog=document.getElementById("rename-ed");
+ const renameInput=document.getElementById("rename-input");
+ const renameCount=document.getElementById("rename-count");
+ const renameError=document.getElementById("rename-error");
+ const updateRenameCount=()=>{renameCount.textContent=renameInput.value.length+" / 60"};
+ app.querySelectorAll(".rename-task").forEach(b=>b.onclick=()=>{
+  renameIndex=+b.dataset.k;
+  const x=S.tasks[renameIndex];
+  if(!x||!x.custom)return;
+  renameInput.value=x.n;updateRenameCount();renameError.textContent="";
+  renameDialog.showModal();
+  requestAnimationFrame(()=>{renameInput.focus();renameInput.select()});
+ });
+ renameInput.oninput=()=>{updateRenameCount();renameError.textContent=""};
+ document.getElementById("rename-cancel").onclick=()=>renameDialog.close();
+ const saveRename=()=>{
+  const x=S.tasks[renameIndex],next=renameInput.value.trim();
+  if(!x||!x.custom){renameDialog.close();return}
+  if(!next){renameError.textContent="Saisis un nom avant d’enregistrer.";renameInput.focus();return}
+  if(next===x.n){renameDialog.close();return}
+  x.n=next.slice(0,60);save();renameDialog.close();app.classList.add("still");plan();
+ };
+ document.getElementById("rename-save").onclick=saveRename;
+ renameInput.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();saveRename()}};
  app.querySelectorAll(".del").forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Confirmer la suppression";return}
   S.tasks.splice(+b.dataset.k,1);save();app.classList.add("still");plan()});
  const reflectBtn=document.getElementById("open-reflect");
@@ -709,6 +825,25 @@ setInterval(()=>{if(Date.now()-lastNudge>=18e5)nudge()},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastNudge>=6e5)nudge()});
 // À CHAQUE MISE À JOUR : ajoute un bloc EN HAUT de cette liste avec un nouveau numéro v.
 const NEWS=[
+ {v:"1.9",date:"30 décembre 2026",items:[
+  ["Fermeture rapide des fenêtres","Clique n’importe où en dehors d’une fenêtre de modification pour la fermer directement. Les clics à l’intérieur restent sans effet sur son ouverture."],
+  ["Version du site visible","Un petit indicateur discret en bas de page affiche maintenant la version actuelle d’Élan : 1.9."],
+  ["Nouveautés mises à jour","Les dernières améliorations sont ajoutées ici sans supprimer les annonces des versions précédentes."]
+ ]},
+ {v:"1.6",date:"30 décembre 2026",items:[
+  ["Renommage plus fluide","Modifie le nom de tes tâches dans une fenêtre plus claire et agréable."],
+  ["Objectifs personnalisables","Ajuste le nombre de répétitions quotidiennes selon tes besoins."],
+  ["Corrections et améliorations","Quelques bugs corrigés pour une utilisation plus stable."]
+ ]},
+ {v:"1.5",date:"30 décembre 2026",items:[
+  ["Renommer tes tâches","Tu peux maintenant modifier le nom des tâches que tu as ajoutées toi-même, directement depuis ton plan."]
+ ]},
+ {v:"1.4",date:"30 décembre 2026",items:[
+  ["Réglage de fréquence repensé","Une fenêtre plus fluide et plus claire : boutons +/−, curseur et saisie précise pour ajuster le nombre de répétitions."]
+ ]},
+ {v:"1.3",date:"30 décembre 2026",items:[
+  ["Fréquence personnalisée","Utilise le bouton ⚙️ sur chaque tâche pour choisir combien de fois tu veux la réaliser par jour."],
+ ]},
  {v:"1.2",date:"30 décembre 2026",items:[
   ["Plus beau à partager","Le lien du site affiche maintenant une image et une description."]]},
  {v:"1.1",date:"30 décembre 2026",items:[
@@ -727,8 +862,16 @@ function autoNews(){
  if(!tourCard.hidden||document.querySelector("dialog[open]")){setTimeout(autoNews,4000);return}
  showNews();
 }
-if(S.tasks)setTimeout(autoNews,400);else try{localStorage.setItem("elan_seen",NEWS[0].v)}catch(e){}
+if(S.tasks)setTimeout(autoNews,400);
 draw();
+
+// Fermer les fenêtres modales dès que l’utilisateur clique sur leur arrière-plan.
+// Un clic à l’intérieur du contenu ne ferme pas la fenêtre.
+document.querySelectorAll("dialog").forEach(dialog=>{
+ dialog.addEventListener("click",event=>{
+  if(event.target===dialog && dialog.open) dialog.close();
+ });
+});
 </script>
 </body>
 </html>
