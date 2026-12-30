@@ -377,7 +377,7 @@ function ctrl(x,k){
  if(x.m)return b("go",x.t>=x.max?"Encore une fois":"Démarrer","main")+(fixed(x)?"":b("dur",x.m+" min · changer"));
  return `<button class="main" data-a="ok" data-k="${k}" ${x.t>=x.max?"disabled":""}>${x.t>=x.max?"Fait":"Valider"}</button>`+(fixed(x)?"":b("dur","+ Minuteur"));
 }
-function reps(x){const n=Math.min(8,Math.max(3,x.max,x.t));return `<div class="reps">${Array.from({length:n},(_,i)=>`<b class="${i<x.t?"on":""}">${i+1}</b>`).join("")}<span>Aujourd’hui : ${x.t} · Au total : ${x.c} fois</span></div>`}
+function reps(x){const n=Math.min(8,Math.max(x.max,x.t));return `<div class="reps">${Array.from({length:n},(_,i)=>`<b class="${i<x.t?"on":""}">${i+1}</b>`).join("")}<span>Aujourd’hui : ${x.t} · Au total : ${x.c} fois</span></div>`}
 function timer(x,k){return x.end||x.rest?`<div class="timer" id="tm${k}"><strong>${fmt(rest(x))}</strong><div class="bar"><i style="width:${100-rest(x)/x.len*100}%"></i></div><small>${x.end?"En cours, reste concentré":"En pause"}</small></div>`:""}
 setInterval(()=>{if(!S.tasks||!app.querySelector(".task"))return;S.tasks.forEach((x,k)=>{if(!x.end)return;if(x.end<=Date.now()){credit(x);try{navigator.vibrate?.([200,100,200])}catch(e){}after(k);return}
  const el=document.getElementById("tm"+k);if(el){el.querySelector("strong").textContent=fmt(rest(x));el.querySelector("i").style.width=100-rest(x)/x.len*100+"%"}})},250);
