@@ -103,6 +103,20 @@ dialog input{width:6rem;padding:.5rem;background:var(--bg);border:2px solid var(
 .bar i{display:block;height:100%;background:var(--sun);transition:width .5s}
 .add{display:flex;gap:.5rem;margin:1.5rem 0}
 .add input{flex:1;min-width:0;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:.7rem}
+.add{display:block;padding:1rem;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--card) 88%,transparent)}
+.add .goal-title{width:100%;box-sizing:border-box;margin:.35rem 0 .65rem;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.8rem;color:var(--ink);font:inherit}
+.add .optional-label{font-size:.78em;font-weight:500;color:var(--soft)}
+.add .goal-description{display:block;width:100%;min-height:88px;box-sizing:border-box;resize:vertical;margin:.35rem 0 .7rem;padding:.8rem;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+.add .goal-create-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.add .goal-create-row select{min-width:0;flex:1}
+.add .goal-help{font-size:.78rem;color:var(--soft);margin:.2rem 0 .5rem}
+.cycle-reset-wrap{display:flex;justify-content:center;margin:-.35rem 0 1.1rem}
+.cycle-reset-button{border:1px solid var(--line);background:var(--card);color:var(--go);border-radius:999px;padding:.55rem .9rem;font-weight:700;font-size:.82rem}
+.cycle-reset-dialog{max-width:25rem;text-align:left;padding:1.25rem}
+.cycle-reset-dialog h2{margin:.25rem 0 .5rem}
+.cycle-reset-dialog p{line-height:1.5}
+.cycle-reset-dialog .cycle-actions{display:flex;justify-content:flex-end;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+
 dialog{background:var(--card);color:var(--ink);border:3px solid var(--sun);border-radius:22px;max-width:20rem;text-align:center}
 dialog::backdrop{background:#0009}
 body{background:linear-gradient(135deg,var(--bg),color-mix(in srgb,var(--go) 28%,var(--bg)),color-mix(in srgb,var(--sun) 30%,var(--bg)),var(--bg)) fixed;background-size:300% 300%;animation:flow 14s ease infinite alternate}
@@ -364,7 +378,7 @@ main{padding-bottom:6rem}
 <body>
 <nav><button onclick="document.getElementById('mode-label').textContent='Ton mode : '+(S.mode==='firm'?'défi cadré':'standard');menu.showModal()">☰ Menu</button></nav>
 <main id="app"></main>
-<footer class="site-version" aria-label="Version du site">Élan · Version 1.9</footer>
+<footer class="site-version" aria-label="Version du site">Élan · Version 2.0</footer>
 <dialog id="menu"><h2>Élan</h2><p id="mode-label">Ton mode : standard</p>
 <button class="item" onclick="menu.close();draw();scrollTo(0,0)"><span class="ico">✓</span><span><b>Mes tâches</b><small>Reprendre ma journée</small></span></button>
 <button class="item" onclick="menu.close();showAdvice();scrollTo(0,0)"><span class="ico">✦</span><span><b>Conseils &amp; motivation</b><small>Un coup de pouce adapté à ta journée</small></span></button>
@@ -401,6 +415,14 @@ main{padding-bottom:6rem}
   <div id="bulk-list" class="bulk-list"></div>
   <p class="bulk-count" id="bulk-count" aria-live="polite">0 tâche sélectionnée</p>
   <div class="bulk-footer"><button type="button" onclick="document.getElementById('bulk-ed').close()">Annuler</button><button type="button" class="main" id="bulk-confirm" disabled>Remettre à zéro</button></div>
+</dialog>
+
+<dialog id="cycle-reset-ed" class="cycle-reset-dialog">
+ <div class="frequency-head"><span class="frequency-symbol">↻</span><button class="frequency-close" type="button" aria-label="Fermer" onclick="document.getElementById('cycle-reset-ed').close()">×</button></div>
+ <h2>Un nouveau départ, maintenant ?</h2>
+ <p>Ton nouveau cycle de 24 heures commencera tout de suite. Les compteurs « aujourd’hui » reviendront à zéro et les minuteurs en cours seront arrêtés. Tes totaux cumulés et tes descriptions resteront enregistrés.</p>
+ <p>La progression en cours sera conservée dans tes statistiques comme un cycle raccourci, sans pénalité sur ta série.</p>
+ <div class="cycle-actions"><button type="button" id="cycle-reset-cancel">Garder mon cycle</button><button type="button" class="main" id="cycle-reset-confirm">Repartir maintenant</button></div>
 </dialog>
 
 <dialog id="reflect">
@@ -524,15 +546,16 @@ function plan(){
  <g class="book"><rect x="57" y="43" width="20" height="19" rx="2" fill="#fff8e1" stroke="#c0392b" stroke-width="2"/><path d="M67 44V61" stroke="#c0392b" stroke-width="1"/><path d="M59 48q1-2 2 0t2 0t2 0M59 52q1 2 3 0t3 0M59 56q2-2 3 0t2-1M69 55q1-2 2 0t3 0M69 59q2 1 3-1t2 1" stroke="#211a45" stroke-width=".8"/><circle cx="72" cy="49" r="3.2" stroke="#c0392b" stroke-width="1"/><circle cx="72" cy="49" r="1" fill="#c0392b" stroke="none"/></g></g></g>
  <g class="dizzy" fill="#ffd54a"><circle cx="42" cy="5" r="2.5"/><circle cx="55" cy="0" r="2"/><circle cx="68" cy="6" r="2.5"/></g>
  <g class="dust" fill="#c9cde0"><circle cx="22" cy="104" r="7"/><circle cx="33" cy="107" r="5"/><circle cx="60" cy="106" r="6"/></g></svg></div>
- <h1>${done==all?"Journée réussie, bravo !":S.fail?(S.mode==="firm"?"Le défi est exigeant. Reprends une étape.":"Une journée difficile ne définit pas tes capacités."):"Cours vers tes objectifs"}</h1><p>Temps restant : <b id="clock">${left()}</b>${S.fail?"<br>Repars avec une action simple, sans chercher à tout rattraper.":""}</p><section class="overview"><div class="overview-top"><b>Progression du jour</b><strong>${Math.round(done/all*100)} %</strong></div><div class="bar"><i style="width:${done/all*100}%"></i></div><small>${done} tâche(s) validée(s) sur ${all}</small></section><div class="bulk-tool-row">
+ <h1>${done==all?"Journée réussie, bravo !":S.fail?(S.mode==="firm"?"Le défi est exigeant. Reprends une étape.":"Une journée difficile ne définit pas tes capacités."):"Cours vers tes objectifs"}</h1><p>Temps restant : <b id="clock">${left()}</b>${S.fail?"<br>Repars avec une action simple, sans chercher à tout rattraper.":""}</p><div class="cycle-reset-wrap"><button type="button" class="cycle-reset-button" id="open-cycle-reset">↻ Recaler ma journée</button></div><section class="overview"><div class="overview-top"><b>Progression du jour</b><strong>${Math.round(done/all*100)} %</strong></div><div class="bar"><i style="width:${done/all*100}%"></i></div><small>${done} tâche(s) validée(s) sur ${all}</small></section><div class="bulk-tool-row">
   <div class="bulk-tool-hint"><span class="bulk-hint-dot" aria-hidden="true">↘</span><span>Pour corriger plusieurs compteurs, utilise ce raccourci.</span></div>
   <button type="button" class="bulk-tool" id="open-bulk-reset" title="Réinitialiser une ou plusieurs tâches" aria-label="Ouvrir la réinitialisation des tâches"><span class="bulk-tool-symbol" aria-hidden="true">↺</span><span>Gérer les compteurs</span></button>
 </div><p>Garde tes objectifs pour ton meilleur moment : ${S.moment}.</p>`+
- S.tasks.map((x,k)=>{const lim=(Math.floor(x.c/30)+1)*30;return `<div class="task"><div><div class="task-head">${esc(x.n)} <details><summary class="detail-link" title="Afficher les conseils et les limites">ⓘ Détails &amp; limites</summary><p>${esc(tipFor(x.n))}</p></details></div><small>${x.c}/${lim} · aujourd’hui ${x.t}/${x.max} <button class="edit frequency-edit" data-frequency="${k}" title="Modifier le nombre de fois par jour" aria-label="Modifier la fréquence de ${esc(x.n)}">⚙️</button> ${fixed(x)?`<span class="lock">Essentiel · verrouillé</span>`:`<button class="edit" data-k="${k}" aria-label="Modifier le compteur">Modifier</button>`}${x.custom?` <button class="edit rename-task" data-k="${k}" type="button" aria-label="Renommer ${esc(x.n)}">Renommer</button>`:""}${own(x)?` <button class="edit-del del" data-k="${k}">Supprimer</button>`:""}</small></div>
+ S.tasks.map((x,k)=>{const lim=(Math.floor(x.c/30)+1)*30;return `<div class="task"><div><div class="task-head">${esc(x.n)} <details><summary class="detail-link" title="Afficher les conseils et les limites">ⓘ Détails &amp; limites</summary><p>${esc(x.custom&&x.d?x.d:tipFor(x.n))}</p></details></div><small>${x.c}/${lim} · aujourd’hui ${x.t}/${x.max} <button class="edit frequency-edit" data-frequency="${k}" title="Modifier le nombre de fois par jour" aria-label="Modifier la fréquence de ${esc(x.n)}">⚙️</button> ${fixed(x)?`<span class="lock">Essentiel · verrouillé</span>`:`<button class="edit" data-k="${k}" aria-label="Modifier le compteur">Modifier</button>`}${x.custom?` <button class="edit rename-task" data-k="${k}" type="button" aria-label="Renommer ${esc(x.n)}">Renommer</button>`:""}${own(x)?` <button class="edit-del del" data-k="${k}">Supprimer</button>`:""}</small></div>
  <div class="ctrl">${ctrl(x,k)}</div>${timer(x,k)}${reps(x)}<div class="bar"><i style="width:${(x.c%30)/30*100}%"></i></div></div>`}).join("")+
- `${S.failCount>=2&&!S.reflectionDone?`<section class="advice-panel"><h3>On cherche ce qui bloque ?</h3><p>Deux journées difficiles ou plus : prends une minute pour identifier ce qui rend le plan compliqué.</p><button class="main" id="open-reflect">Faire le point</button></section>`:""}<section class="add"><h3>Nouvelle tâche</h3><input id="new" maxlength="60" placeholder="Que veux-tu accomplir ?" aria-label="Nouvelle tâche">
+ `${S.failCount>=2&&!S.reflectionDone?`<section class="advice-panel"><h3>On cherche ce qui bloque ?</h3><p>Deux journées difficiles ou plus : prends une minute pour identifier ce qui rend le plan compliqué.</p><button class="main" id="open-reflect">Faire le point</button></section>`:""}<section class="add"><h3>Nouvelle tâche personnalisée ✨</h3><label for="new">Quel est ton objectif ?</label><input class="goal-title" id="new" maxlength="60" placeholder="Ex. Avancer mon heure de réveil" aria-label="Nom de ton objectif">
  <div class="row">${["Lire 10 pages","Faire du sport","Méditer 5 minutes"].map(t=>`<button class="chip">${t}</button>`).join("")}</div>
- <div class="row"><select id="qty" aria-label="Fois par jour">${[1,2,3,4,6,8].map(n=>`<option value="${n}">${n} fois par jour</option>`).join("")}</select><select id="mins" aria-label="Durée">${[0,5,15,30,45,60].map(n=>`<option value="${n}">${n?n+" min":"Sans minuteur"}</option>`).join("")}</select><button class="main" id="add">Ajouter la tâche</button></div></section><button id="reset">Refaire le questionnaire</button>`;
+ <label for="new-description">Décris ton objectif <span class="optional-label">(facultatif)</span></label><textarea class="goal-description" id="new-description" maxlength="500" placeholder="Ajoute quelques précisions si tu le souhaites…"></textarea><p class="goal-help">Tu peux laisser ce champ vide. Si tu ajoutes une description, elle apparaîtra dans « Détails » de cette tâche personnalisée.</p>
+ <div class="goal-create-row"><select id="qty" aria-label="Fois par jour">${[1,2,3,4,6,8].map(n=>`<option value="${n}">${n} fois par jour</option>`).join("")}</select><select id="mins" aria-label="Durée">${[0,5,15,30,45,60].map(n=>`<option value="${n}">${n?n+" min":"Sans minuteur"}</option>`).join("")}</select><button class="main" id="add">Ajouter la tâche</button></div></section><button id="reset">Refaire le questionnaire</button>`;
  app.querySelectorAll(".frequency-edit").forEach(b=>b.onclick=()=>{
   const x=S.tasks[+b.dataset.frequency],dialog=document.getElementById("frequency-ed");
   const slider=document.getElementById("frequency-value"),custom=document.getElementById("frequency-custom"),output=document.getElementById("frequency-output");
@@ -621,12 +644,35 @@ function plan(){
    S.reflection={chosen,note};S.reflectionDone=true;save();reflect.close();showAdvice();
  };
  const field=document.getElementById("new");
+ const descriptionField=document.getElementById("new-description");
  if(S.news){fly(S.news=="ok");delete S.news;save()}
  app.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{field.value=c.textContent;field.focus()});
- add.onclick=()=>{const v=field.value.trim();if(!v){field.focus();return}S.tasks.push({...task("",v,+qty.value),custom:true,m:+mins.value});save();app.classList.add("still");plan();
+ add.onclick=()=>{
+  const v=field.value.trim(),description=descriptionField.value.trim();
+  if(!v){field.focus();return}
+  S.tasks.push({...task("",v,+qty.value),custom:true,d:description,m:+mins.value});
+  save();app.classList.add("still");plan();
   const el=[...app.querySelectorAll(".task")].pop();el.scrollIntoView({block:"center",behavior:"smooth"});
-  el.animate([{opacity:0,transform:"translateX(-60px) scale(.9)",boxShadow:"0 0 0 4px #ffb238"},{opacity:1,transform:"none",boxShadow:"0 0 0 4px #ffb238",offset:.6},{boxShadow:"0 0 0 0 #ffb23800"}],{duration:1100,easing:"ease-out"})};
- field.onkeydown=e=>{if(e.key=="Enter")add.onclick()};
+  el.animate([{opacity:0,transform:"translateX(-60px) scale(.9)",boxShadow:"0 0 0 4px #ffb238"},{opacity:1,transform:"none",boxShadow:"0 0 0 4px #ffb238",offset:.6},{boxShadow:"0 0 0 0 #ffb23800"}],{duration:1100,easing:"ease-out"})
+ };
+ field.onkeydown=e=>{if(e.key=="Enter"){e.preventDefault();add.click()}};
+ const cycleDialog=document.getElementById("cycle-reset-ed");
+ const cycleOpen=document.getElementById("open-cycle-reset");
+ if(cycleOpen)cycleOpen.onclick=()=>cycleDialog.showModal();
+ document.getElementById("cycle-reset-cancel").onclick=()=>cycleDialog.close();
+ document.getElementById("cycle-reset-confirm").onclick=()=>{
+  const now=Date.now();
+  settle(Infinity);
+  const total=S.tasks.reduce((n,x)=>n+x.max,0);
+  const done=S.tasks.reduce((n,x)=>n+Math.min(x.t,x.max),0);
+  S.history=S.history||[];
+  S.history.push({date:new Date(S.start).toISOString().slice(0,10),done,total,success:false,manualReset:true,tasks:S.tasks.map(x=>({name:x.n,done:x.t,total:x.max}))});
+  S.history=S.history.slice(-90);
+  S.tasks.forEach(x=>{x.t=0;x.end=null;x.rest=null});
+  S.start=now;S.dayCelebrated=false;S.fail=false;
+  S.lastCycleReset=now;
+  save();cycleDialog.close();app.classList.add("still");plan();
+ };
  let sure=false;reset.onclick=()=>{if(!sure){sure=true;reset.textContent="Confirmer : effacer ma progression";return}S={step:-2,mode:"standard",failCount:0,reflectionDone:false,a:[[],[],[]],tasks:null,day:""};save();draw()};
  typePlanIntro();
  if(!S.tutorialCompleted&&!S.tutorialDismissed&&!window.__elanTourOpened){window.__elanTourOpened=true;setTimeout(()=>startTutorial(false),650)}
@@ -635,7 +681,7 @@ const TOUR_STEPS=[
  {selector:".badge",title:"Ta série 🔥",copy:"Tes jours réussis à la suite. Un repère motivant, jamais une note."},
  {selector:".overview",title:"Ta progression 📈",copy:"La barre se remplit à chaque tâche validée. Tu vois tout de suite où tu en es."},
  {selector:".task",title:"Tes tâches ✓",copy:"Appuie sur « Démarrer » : la tâche se valide seule à la fin. Sans minuteur, appuie sur « Valider ». « Modifier » corrige un oubli ; « Détails » donne un conseil rapide."},
- {selector:".add",title:"À toi de choisir ✨",copy:"Ajoute une action, fixe son objectif du jour et valide. Ton plan doit te ressembler."},
+ {selector:".add",title:"À toi de choisir ✨",copy:"Ajoute une action avec une description personnelle, puis fixe sa fréquence et son minuteur. Ton plan doit te ressembler."},
  {selector:"nav button",title:"Tout au même endroit ☰",copy:"Ouvre le menu pour retrouver tes tâches, tes conseils, tes statistiques et ce guide."},
  {selector:"#help-launch",title:"Besoin d’un rappel ? 💡",copy:"Le bouton Aide relance ce mini-guide quand tu veux. Tu peux avancer à ton rythme."}
 ];
@@ -711,8 +757,9 @@ function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2
 function showStats(){
  const history=S.history||[];
  const totalDone=(S.tasks||[]).reduce((n,x)=>n+x.c,0);
- const days=history.length;
- const successDays=history.filter(d=>d.success).length;
+ const measuredDays=history.filter(d=>!d.manualReset);
+ const days=measuredDays.length;
+ const successDays=measuredDays.filter(d=>d.success).length;
  const currentDone=(S.tasks||[]).reduce((n,x)=>n+Math.min(x.t,x.max),0);
  const currentTotal=(S.tasks||[]).reduce((n,x)=>n+x.max,0);
  const rate=days?Math.round(successDays/days*100):0;
@@ -825,6 +872,11 @@ setInterval(()=>{if(Date.now()-lastNudge>=18e5)nudge()},60000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastNudge>=6e5)nudge()});
 // À CHAQUE MISE À JOUR : ajoute un bloc EN HAUT de cette liste avec un nouveau numéro v.
 const NEWS=[
+ {v:"2.0",date:"31 décembre 2026",items:[
+  ["Recaler ta journée à ton heure de réveil","Le bouton « Recaler ma journée » démarre un nouveau cycle de 24 heures quand tu es prêt, sans attendre la fin de l’ancien. Les compteurs du jour repartent à zéro, tandis que les totaux cumulés sont conservés."],
+  ["Descriptions facultatives pour tes objectifs","Tu peux ajouter des détails à une tâche personnalisée, mais ce n’est plus obligatoire. Le champ peut rester vide ; si tu écris une description, elle apparaît dans « Détails » de cette tâche uniquement."],
+  ["Création de tâches personnalisées simplifiée","Ajoute un objectif avec son nom, choisis sa fréquence et son minuteur, puis complète la description seulement si tu le souhaites."]
+ ]},
  {v:"1.9",date:"30 décembre 2026",items:[
   ["Fermeture rapide des fenêtres","Clique n’importe où en dehors d’une fenêtre de modification pour la fermer directement. Les clics à l’intérieur restent sans effet sur son ouverture."],
   ["Version du site visible","Un petit indicateur discret en bas de page affiche maintenant la version actuelle d’Élan : 1.9."],
