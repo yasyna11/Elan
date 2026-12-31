@@ -587,7 +587,7 @@ function plan(){
  };
  const openBulk=document.getElementById("open-bulk-reset");
  if(openBulk)openBulk.onclick=()=>{
-   bulkList.innerHTML=S.tasks.map((x,i)=>fixed(x)?"":`<label class="bulk-choice"><input type="checkbox" value="${i}"><span>${esc(x.n)} <small>· ${x.c} au total, ${x.t} aujourd’hui</small></span></label>`).join("");
+   bulkList.innerHTML=S.tasks.map((x,i)=>`<label class="bulk-choice"><input type="checkbox" value="${i}"><span>${esc(x.n)} <small>· ${x.c} au total, ${x.t} aujourd’hui</small></span></label>`).join("");
    bulkList.querySelectorAll('input[type="checkbox"]').forEach(c=>c.addEventListener("change",updateBulkSelection));
    document.getElementById("bulk-all").onclick=()=>{bulkList.querySelectorAll('input[type="checkbox"]').forEach(c=>c.checked=true);updateBulkSelection();};
    document.getElementById("bulk-none").onclick=()=>{bulkList.querySelectorAll('input[type="checkbox"]').forEach(c=>c.checked=false);updateBulkSelection();};
